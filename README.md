@@ -1,36 +1,55 @@
-# RetroArch themes • Каталог Retro Library
+# RetroArch XMB · Пять тем для Apple TV
 
-![Night Air pixel artwork](night-air/preview.png)
+Каждая тема включает свои значки меню и консолей, кириллический шрифт, фоны главного меню и библиотеки, пять шаблонов для обложек. Обложка выбранной игры становится этикеткой на картридже. Личные изображения обрабатываются на NAS.
 
-**Ночной эфир** — оформление XMB с ночным городом, пятью палитрами, пиксельными консолями и шрифтом Pixelify Sans с поддержкой кириллицы. Сердца на фоне декоративные. Изображение выше показывает графику темы. Раскладкой меню управляет RetroArch.
+Откройте **Retro Library 1.6.0 → Конфигурации → Каталог тем**. Выберите тему, подтвердите передачу и после проверки файлов полностью перезапустите RetroArch. Для отката используйте **Вернуть исходную** рядом с каталогом. Положение элементов, выделение и размеры текста зависят от XMB. Ниже показаны макеты.
 
-## Retro Library
+### Ночной эфир · Pixelify Sans
 
-В [Retro Library](https://github.com/vakalistratov86/retro-library) версии 1.5.0 и выше откройте «Конфигурации» → «Каталог тем». Выберите оформление и подтвердите установку. После передачи перезапустите RetroArch. Вариант «Исходная» возвращает параметры оформления из снимка перед установкой. Изображения игр создаются только из своей локальной библиотеки.
+Пиксельный город, луна и цветные спрайты.
 
-Каталог включает исходное оформление, «Ночной эфир» с пятью фонами по системам и 12 вариантов с собственным фоном и цветом текста. Варианты используют общие значки, шрифт и рамку телевизора из [Night Air 1.0.0](https://github.com/vakalistratov86/retroarch-themes/releases/tag/v1.0.0). Превью иллюстрируют стиль. Положение элементов зависит от версии XMB и настроек приставки.
+[![Ночной эфир](catalog/night-air/preview-f5615f86c16858fe570493dd48dd00b4443b73ce8b296d810e1c24f6bcb99d3d.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.0.0/night-air-2.0.0.zip)
 
-## Publishing new looks
+### Сакура · Prata
 
-Retro Library reads [catalog.json](catalog.json) from the main branch at startup, every 15 minutes and on manual refresh. New looks do not require a Retro Library release.
+Светлая бумага, цветущие ветви и значки в стиле печатей.
 
-1. Add a unique lowercase slug to `ids` and a matching design to `list` in [catalog.cjs](catalog.cjs). Keep existing IDs stable. The IDs `original` and `night-air` are reserved.
-2. With the canvas dependency below installed, run `node catalog.cjs`. Commit the manifest and the new PNG files together. Keep the previous files available for older cached manifests.
-3. Alternatively, supply your own 16:9 PNG preview and wallpaper. Place them in `catalog/<id>/` as `preview-<sha256>.png` and `wallpaper-<sha256>.png`. Use lowercase SHA-256 of each file. Include `id`, `name`, `style`, `preview`, `wallpaper` and `color` (six hex digits for the XMB text color) in the schema 1 manifest. Limit previews to 2 MiB and wallpapers to 8 MiB. A 1920 × 1080 wallpaper and 640 × 360 preview are recommended.
+[![Сакура](catalog/sakura/preview-e33434e9b323a649f3cf799f9f131a3431e731ea39fe6b05be45f33f79136bb0.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.0.0/sakura-2.0.0.zip)
 
-Catalog entries contain artwork and text only. They cannot select external download URLs, supply device paths or run code. Do not include game files, screenshots from a private library or device settings.
+### Неоновый закат · Russo One
 
-## Manual setup
+Неоновые контуры и яркие метки на тёмных корпусах.
 
-1. Save a copy of your configuration and any existing custom icon set. Extract the release archive. Copy the `png` folder into `assets/xmb/custom/` so that `assets/xmb/custom/png/subsetting.png` exists. Do not mix it with another custom set.
-2. Select the XMB menu driver, Custom icon theme and the supplied `font.ttf`. Disable the menu shader pipeline.
-3. Choose a default wallpaper from `wallpapers`. Enable dynamic backgrounds and point the Dynamic Backgrounds directory at that folder. File names must match your XMB playlist titles. Restart RetroArch.
-4. Optional artwork template `frame.png` has an opening at (72, 52) with size 736 × 552. Your thumbnail renderer can place local title screens there. The image is a template, not an XMB widget.
+[![Неоновый закат](catalog/neon-sunset/preview-0ed193500c513ee57b806f1e7ff1c3841db50e1c612a2bc7950396e0540bef32.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.0.0/neon-sunset-2.0.0.zip)
 
-[Libretro XMB guide](https://docs.libretro.com/guides/xmb/) · [Playlist naming](https://docs.libretro.com/guides/roms-playlists-thumbnails/)
+### Тихие вершины · Nunito
 
-## Build
+Горное озеро, эмалевые значки и лесные мотивы.
 
-Use Node.js with `npm install --no-save @napi-rs/canvas@1.2.1`, then run `node build.cjs`. Ready-to-use PNG files are included. `icons.json` lists the XMB filenames for RetroArch 1.22.2.
+[![Тихие вершины](catalog/silent-peaks/preview-15cd20f6126bb987fb5a0c78079fe0ec432c37fd51b20a0c99c20d5442ddea83.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.0.0/silent-peaks-2.0.0.zip)
 
-Original code and artwork are under the MIT license. [Pixelify Sans](https://github.com/google/fonts/tree/main/ofl/pixelifysans) is distributed unchanged with its [SIL Open Font License](night-air/OFL.txt). No ROMs, firmware, game screenshots or device configuration files are included. This project is independent of Libretro and Apple.
+### Лунная база · IBM Plex Mono
+
+Лунная станция и приборные пиктограммы.
+
+[![Лунная база](catalog/moon-base/preview-a10b77fff3d2eb6c177758b915e8832559683a74c6936e3b59500a09e632395a.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.0.0/moon-base-2.0.0.zip)
+
+## Installation
+
+Install through [Retro Library](https://github.com/vakalistratov86/retro-library) 1.6.0 or later, or download a [standalone ZIP](https://github.com/vakalistratov86/retroarch-themes/releases/tag/v2.0.0). Each pack includes 130 icons, a TrueType font with its OFL license, two wallpapers and five transparent shell templates. NES, SNES and Mega Drive use different cartridge outlines. The PlayStation design is a fictional cartridge with disc details. DOS uses a floppy disk.
+
+For manual setup, back up your existing Custom icons and menu configuration. Copy the contents of the pack's `png/` into `assets/xmb/custom/png/`. Set the menu driver to XMB, choose Custom icons, select the supplied font and menu wallpaper, and disable the menu shader. For dynamic wallpapers copy `playlist.png` under each playlist's name in the configured wallpaper directory. Retro Library handles local cartridge composition and transfer automatically. Only the selected games receive generated thumbnails.
+
+## Catalog and builds
+
+[Catalog schema 2](catalog.json) lists stable ids, titles, styles, text colors, font names, release numbers and SHA-256 digests. The NAS reads the main branch on startup, at 15-minute intervals and on demand. Publish the release assets before making new catalog entries visible. Previews use `catalog/<id>/preview-<sha256>.png`. Archives use `releases/download/v<release>/<id>-<release>.zip`. Keep previous releases available for pinned installations.
+
+Run from this directory with Node.js, Python 3 and the supplied fonts.
+
+```sh
+npm install --no-save @napi-rs/canvas@1.2.1
+node build.cjs
+python package.py
+```
+
+Generated files go to `out/`. Check the generated manifest before publishing. The five 976 × 896 transparent PNG shells use pixel coordinates [x, y, width, height] in `labels.json` for their labels. The generator needs no ROMs or personal artwork. Font binaries under `fonts/` come from [Google Fonts](https://github.com/google/fonts) and include their respective OFL notices. Pixelify Sans and Nunito use static instances at weights 600 and 800. The source and original artwork use the [MIT license](LICENSE).
