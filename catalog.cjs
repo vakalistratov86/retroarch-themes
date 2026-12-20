@@ -4,7 +4,7 @@ const consoleSprite=require('./scene.cjs');
 GlobalFonts.registerFromPath('./night-air/font.ttf','Pixels');
 const list=[
  ['Исходная','Стандартная','blue','#102885','#2979ed','#82c7ff','#b7f4ff'],
- ['Ночной эфир','Пиксельная','night'],
+ ['Ночной эфир','Пиксельная','night','#101133','#212057','#e5638c','#ffd454'],
  ['Неоновый закат','Ретровейв','sun','#190e49','#b02986','#ff7b78','#ffda7c'],
  ['Тихие вершины','Пиксельная','mount','#0a3540','#4bb4aa','#ffddaa','#a5ffde'],
  ['Лунная база','Космос','planet','#070f2e','#172970','#9d8feb','#9dc9ff'],
@@ -19,7 +19,6 @@ const list=[
  ['Полярная ночь','Космос','lights','#080d25','#33247b','#9089ed','#81dfff']
 ];
 function render(i,wallpaper=false){
- if(i===1)return fs.readFileSync('night-air/preview.png');
  const [name,style,type,a,b,c,d]=list[i], light=style==='Светлая';
  const scale=wallpaper?3:1,cv=createCanvas(640*scale,360*scale),g=cv.getContext('2d');g.scale(scale,scale);g.imageSmoothingEnabled=false;
  const rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.floor(x),Math.floor(y),w,h)};
@@ -66,8 +65,13 @@ function render(i,wallpaper=false){
   for(let x=0;x<640;x+=8){if(x>272&&x<551)continue;let y=270+22*Math.sin(x/31)+random(28),h=24+random(59);rect(x,y,9,360-y,dark);for(let k=0;k<3;k++)poly([x,y-h+k*h*.21,x-13,y-h*.51+k*h*.26,x+13,y-h*.51+k*h*.26],dark)}
  }
  const fg=light?'#252448':'#ffffff';
- if(type!=='blue') {let left=g.createLinearGradient(0,0,520,0);left.addColorStop(0,light?'#fff5edcb':'#091225be');left.addColorStop(.52,light?'#fff5ed88':'#09122570');left.addColorStop(1,'#10102000');rect(0,0,420,360,left)}
+ if(type!=='blue') {let left=g.createLinearGradient(0,0,520,0);left.addColorStop(0,light?'#fff5edcb':'#091225be');left.addColorStop(.52,light?'#fff5ed88':'#09122570');left.addColorStop(1,'#10102000');rect(0,0,520,360,left)}
  if(wallpaper)return cv.toBuffer('image/png');
+ if(type==='night'){
+  consoleSprite(g,0,'wall');
+  consoleSprite(g,0,'frame');
+  g.save();g.translate(397,151);g.scale(2,2);consoleSprite(g,0,'icon');g.restore();
+ }
  function word(s,x,y,size,color=fg){g.fillStyle=color;g.font=size+'px '+'Pixels';g.fillText(s,x,y)}
  word('RetroArch',31,39,22);word('21:08',557,39,17);
  for(let j=0;j<5;j++){g.save();g.translate(61+j*59,60);consoleSprite(g,j,'icon');g.restore()}

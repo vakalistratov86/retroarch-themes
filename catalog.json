@@ -11,70 +11,70 @@
       "id": "night-air",
       "name": "Ночной эфир",
       "style": "Пиксельная",
-      "preview": "3f0e08163f628a168c064f9a039eb6bc6e43fc4efaffa4fbf59ba2c6e656279a"
+      "preview": "9f4f3c0e9eca1497ae81a42e658857ec89f6fa475d02596446c7cbea9688e33e"
     },
     {
       "id": "neon-sunset",
       "name": "Неоновый закат",
       "style": "Ретровейв",
-      "preview": "ee697b699fd47c7886d305f246e7378894abd6d4cef84cbe7657c47b4153239a",
-      "wallpaper": "e732f3b2b897ab62feb9b1348db16cac96e4b08c9b447e9bdd8a67bd8b472b88",
+      "preview": "9c09eea3a6e3c2b1dfea9bb4af31842ccdece249b90b59edbfdd0fde775d57e3",
+      "wallpaper": "3682489d3c0e024fa871e37dac9f0626e5cdf1b3d5f10d65777c60867a49a294",
       "color": "fff5dd"
     },
     {
       "id": "silent-peaks",
       "name": "Тихие вершины",
       "style": "Пиксельная",
-      "preview": "2ae09787d47456c67e155eebef0fa8299d099b835d95b1dd001a8904c26237fd",
-      "wallpaper": "4d5d3967f466f869f97d64d4bc3b1978ea50a24dfff8023d38f4354c27f19c4e",
+      "preview": "0f32303f263f4c1e1d6fd38a8d9180583c41880e506d38673fc1394311f003dc",
+      "wallpaper": "c75e21f495241d0dc961266c6e3ffbe543c97d4e0f179e1238acf4011a5b0a8c",
       "color": "fff5dd"
     },
     {
       "id": "moon-base",
       "name": "Лунная база",
       "style": "Космос",
-      "preview": "4a723259b639d92f58a03982d873a660a1995615dcecd44876b440631a07ae2f",
-      "wallpaper": "427d8289366bad8ae58657e56b372bba9be1c1387cba0601f8e88c010abfa1fd",
+      "preview": "b6670210f75aeab28cd515c35ac4d4c18bdcdb5f23538b19a5d5b0f021eaaf57",
+      "wallpaper": "d02dfc6de45cd861a8ed9e3b43a5b6c8ad9be518afd774adeb185a7bf77783bf",
       "color": "fff5dd"
     },
     {
       "id": "sakura",
       "name": "Сакура",
       "style": "Светлая",
-      "preview": "867bdd02fef181964132d08dae9c22ffeee7e9a5d9b2df282114c473debb25b0",
-      "wallpaper": "095f2a20efb0248609cbb95ececbfffdf17559ad5bc39b630fd41e8da1d96920",
+      "preview": "8681a4891e741796fe96c78adca32c1909c16e65c5c4dfd9213859c8ee672fbb",
+      "wallpaper": "d978382a8a94c7d0e9256e4da140af89eeb2cce2b557b6d7250c2c7d5d497010",
       "color": "252448"
     },
     {
       "id": "aurora",
       "name": "Северное сияние",
       "style": "Космос",
-      "preview": "698c07f3d9c69a8656ac71517a75c9f4311d481769bf13f99635b2987896ba59",
-      "wallpaper": "be5c004224079444c3818c37d44f4d17b6a94f52d9bf45d5376dbacf37e30089",
+      "preview": "be37d6e649372aefc6c4a517a4283ef8e778855c7bf0bf376f07dc3bd3ad2f5e",
+      "wallpaper": "d1bb254931b19eff47fe8a3db39d2bf92832836a9214b24812bcf39354786457",
       "color": "fff5dd"
     },
     {
       "id": "amber",
       "name": "Янтарь",
       "style": "Ретровейв",
-      "preview": "c23e6afe5c15ccdc36ed5c2afb8b2160663bd9e255ed72d8050dbc1b6a164518",
-      "wallpaper": "916d060daad1f68a0ab91a99d2a53509918353656978d2a3e2477b6bd510d2f3",
+      "preview": "061750ce8b2c55001e05fdd3fc0b9a1e6d18d29f9b564595b2142531d9feaeec",
+      "wallpaper": "22fba85a453b569af75780d1cb1ecd8e3af888c29c13d84f64f99be209aed843",
       "color": "fff5dd"
     },
     {
       "id": "ink-hills",
       "name": "Чернильные горы",
       "style": "Светлая",
-      "preview": "8fb8ec24d40bda982418b792de47f078de7ec366e5f2c8d74dd4fdc5e1921e86",
-      "wallpaper": "96585201cfed71924dd970aa195692baf8637707b8bd81f9722514422e3dfaa8",
+      "preview": "8033dcac802f8c654e54f2f0753f3eab56e7ee87734fea5055695df5b6355cb8",
+      "wallpaper": "40286b0654d43782cab78592eb3b55d09aa303b850d08d2db77040750e58e286",
       "color": "252448"
     },
     {
       "id": "red-planet",
       "name": "Красная планета",
       "style": "Космос",
-      "preview": "fc8a375ab3cacad3c540838ee191e5e01893095ae1c6074b05b8005130499a26",
-      "wallpaper": "888bf5a62384d5188a092aab0d6b62e60b34f950c4907e0bfbadaf9acf200bb5",
+      "preview": "96d39a21373d99cbbdb73e5a711c8ca3304cd35703eeaadaa4856bad440110b1",
+      "wallpaper": "fa0cfe958292e66e07fda657b9b3ca4e964d5077a0775d816d7e2be3dcfd550c",
       "color": "fff5dd"
     },
     {
@@ -89,24 +89,24 @@
       "id": "lavender-forest",
       "name": "Лавандовый лес",
       "style": "Пиксельная",
-      "preview": "cb3347af1d9912f20128d24290446c2eda09e7e0d9fe31d20fbd4c4b6fdc2f95",
-      "wallpaper": "2be62a44fde6733ad88f71b62bae81273527a2662057ffcee082c2ac5dbd4d6a",
+      "preview": "b66db3df067c29c6644a368d60ad552bd5b094604d1f4222d416f20cd2df87ca",
+      "wallpaper": "800b4f1b41ab26ed6c704d3654f613767c295bcfd8faa3dda319d2887432ee7b",
       "color": "fff5dd"
     },
     {
       "id": "electric",
       "name": "Электроника",
       "style": "Ретровейв",
-      "preview": "2684a6428717b240984b01d3546f788d6f022131c1ea8e77313a31bebda6e5ce",
-      "wallpaper": "3232471c5ed9dccc72c8207a6ca1e1c37cef5f5a42a35b27cfda3b1b8ac742d9",
+      "preview": "d0da35491e68ec4e4c705082d87f7bcce508816fb0042120a02b4bb0ecba9dcb",
+      "wallpaper": "30d0037ede53f3ab8a62c9505286b6c4613c6f86a78c2d0bc1204751ff4e653a",
       "color": "fff5dd"
     },
     {
       "id": "polar-night",
       "name": "Полярная ночь",
       "style": "Космос",
-      "preview": "4b34853057eb7aa0dea4dc86897dc607bb1fefc4afe2fd90fab3e20355d88fb8",
-      "wallpaper": "34f0778e57ddffa11cb0e392c81b753fefb5b93da6ccff7183670eb555f1c873",
+      "preview": "a983e87ac78ac4184e782ca24fbc70fe6edb4019c54c5e8d7c12a6d53c4d4bd8",
+      "wallpaper": "cbdd2ea6cf0b44f3507b5cebfe37f13f29c5d2180b2d1cce12f4214cbb6da55c",
       "color": "fff5dd"
     }
   ]
