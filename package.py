@@ -6,7 +6,11 @@ import zipfile
 
 from check_fonts import verify
 
-VERSION = '2.0.1'
+VERSION = '2.1.0'
+platforms = sorted(Path('platforms').glob('*.png'))
+assert len(platforms) == 107
+Path('out/platforms.json').write_text(json.dumps([p.stem for p in platforms], indent=2) + '\n')
+
 catalog = []
 for key in ('night-air', 'sakura', 'neon-sunset', 'silent-peaks', 'moon-base'):
     root = Path('out') / key
@@ -23,7 +27,9 @@ for key in ('night-air', 'sakura', 'neon-sunset', 'silent-peaks', 'moon-base'):
     entries.update({name: font / name for name in ('font.ttf', 'OFL.txt')})
     for folder in ('png', 'shells'):
         entries.update({p.relative_to(root).as_posix(): p for p in (root / folder).glob('*.png')})
-    assert len(entries) == 140
+    entries['ATTRIBUTION.txt'] = Path('ATTRIBUTION.txt')
+    assert all(('png/' + p.name) in entries for p in platforms)
+    assert len(entries) == 140 + len(platforms) - 5 + 1
     with zipfile.ZipFile(archive, 'w') as bundle:
         for name, path in sorted(entries.items()):
             entry = zipfile.ZipInfo(name)

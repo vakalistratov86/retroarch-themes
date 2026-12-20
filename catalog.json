@@ -3,53 +3,53 @@
   "themes": [
     {
       "id": "night-air",
-      "name": "Ночной эфир",
-      "style": "Пиксельная",
+      "name": "Night Air",
+      "style": "Pixel art",
       "color": "f8efff",
       "font": "Pixelify Sans",
-      "release": "2.0.1",
-      "preview": "f5615f86c16858fe570493dd48dd00b4443b73ce8b296d810e1c24f6bcb99d3d",
-      "pack": "c359a1204e009ceda37d04a5a6848f25ee1bf023f0b5ffedd63cf0d5e8822c94"
+      "release": "2.1.0",
+      "preview": "df1a5e0e7302f7692690e949b117c9fbe49c95df71498dc9621d708b77600744",
+      "pack": "5b06533e79544a549ecd0a39c8cc03a2e351e74f917203f721db7de55169b3f8"
     },
     {
       "id": "sakura",
-      "name": "Сакура",
-      "style": "Японская",
+      "name": "Sakura",
+      "style": "Japanese",
       "color": "352632",
       "font": "Prata",
-      "release": "2.0.1",
-      "preview": "e33434e9b323a649f3cf799f9f131a3431e731ea39fe6b05be45f33f79136bb0",
-      "pack": "ceb98c1cf52201f74f71e6ff35d2fa6c1cb5475c16de1dddb0b81222629aba9a"
+      "release": "2.1.0",
+      "preview": "02baedda8d6d83b48351fc9a56ad6a52f9b97e0ed4b8c163e44169058e7dd894",
+      "pack": "26bebac35d8e63e53ab032e6c08cd994591eee709b7d4f55d0fad2ac86db5519"
     },
     {
       "id": "neon-sunset",
-      "name": "Неоновый закат",
-      "style": "Ретровейв",
+      "name": "Neon Sunset",
+      "style": "Synthwave",
       "color": "fff3ff",
       "font": "Russo One",
-      "release": "2.0.1",
-      "preview": "0ed193500c513ee57b806f1e7ff1c3841db50e1c612a2bc7950396e0540bef32",
-      "pack": "36143989f8a6dbdba7e09948b4e34d6919440d30bb134ae018a17223ac175041"
+      "release": "2.1.0",
+      "preview": "f8be10ec0281aed2104ca96127eac356892e429773c0aba8c85a98bfa72598c8",
+      "pack": "b4a8392a7662f71d2c89b7609609d5984f18606f322acde73fe28073505647af"
     },
     {
       "id": "silent-peaks",
-      "name": "Тихие вершины",
-      "style": "Природа",
+      "name": "Silent Peaks",
+      "style": "Nature",
       "color": "f4f4d7",
       "font": "Nunito",
-      "release": "2.0.1",
-      "preview": "15cd20f6126bb987fb5a0c78079fe0ec432c37fd51b20a0c99c20d5442ddea83",
-      "pack": "6d31a20ce0959f8558d18fdc54555ac7d7245747367dc6044c4da56d98128bab"
+      "release": "2.1.0",
+      "preview": "a201d6ef94e96386f6b138fa038e91095cff001a852f533272e87c7d836cdbdc",
+      "pack": "890c27275318618bd1504f402db850cf04076ef6035f1429f1124cc039de61e0"
     },
     {
       "id": "moon-base",
-      "name": "Лунная база",
-      "style": "Космос",
+      "name": "Moon Base",
+      "style": "Space",
       "color": "e6f4ff",
       "font": "IBM Plex Mono",
-      "release": "2.0.1",
-      "preview": "a10b77fff3d2eb6c177758b915e8832559683a74c6936e3b59500a09e632395a",
-      "pack": "7bc35c9f19a4d8c1a58c9cc9dfd34e532d50b19f508047d7513c55a8151123ff"
+      "release": "2.1.0",
+      "preview": "900019f1651811b6138fad4e78c14022225ae1fe0cb5fbcb9cfd1661bba8e184",
+      "pack": "1e5311dda39180cd53631d100ff55c28498fe8ff3e91cd2f757f6f8de6475db1"
     }
   ]
 }

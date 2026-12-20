@@ -1,0 +1,119 @@
+Platform artwork and credits
+
+Platform names and marks identify compatible playlists. All trademarks and
+third-party artwork belong to their respective owners. No endorsement is implied.
+The MIT license for the build tools does not cover third-party marks.
+Images have been fitted to transparent PNGs. Some light lettering has been
+darkened for the white library badges. XMB uses transparent backgrounds.
+ MSX2 omits the plus sign of the MSX2+ variant.
+
+ES-DE System Logos, color collection (ES-DE theme contributors)
+https://git.es-de.org/themes/system-logos/-/tree/6344e492f2e164785640320603d7cbc9c303856c/system-logo-color
+
+Amstrad - CPC — ES-DE / amstradcpc.svg
+Atari - 2600 — ES-DE / atari2600.svg
+Atari - 5200 — ES-DE / atari5200.svg
+Atari - 7800 — ES-DE / atari7800.svg
+Atari - Jaguar CD — ES-DE / atarijaguarcd.svg
+Atari - Jaguar — ES-DE / atarijaguar.svg
+Atari - Lynx — ES-DE / atarilynx.svg
+Atari - ST — ES-DE / atarist.svg
+Atari - XEGS — https://commons.wikimedia.org/wiki/File:Atari_XEGS_logo-10.svg
+Bally - Astrocade — ES-DE / astrocade.svg
+Bandai - WonderSwan Color — ES-DE / wonderswancolor.svg
+Bandai - WonderSwan — ES-DE / wonderswan.svg
+Benesse - Pocket Challenge V2 — Custom typesetting
+Capcom - CP System I — ES-DE / cps1.svg
+Capcom - CP System II — ES-DE / cps2.svg
+Capcom - CP System III — ES-DE / cps3.svg
+Casio - Loopy — https://en.wikipedia.org/wiki/File:Casio-loopy-logo.png
+Casio - PV-1000 — ES-DE / pv1000.svg
+CHIP-8 — Custom typesetting
+Coleco - ColecoVision ADAM — ES-DE / adam.svg
+Coleco - ColecoVision — ES-DE / colecovision.svg
+Commodore - 64 — ES-DE / c64.svg
+Commodore - Amiga — ES-DE / amiga.svg
+Commodore - Plus-4 — ES-DE / plus4.svg
+Commodore - VIC-20 — ES-DE / vic20.svg
+DOS — https://commons.wikimedia.org/wiki/File:MS-DOS_logo.svg
+Emerson - Arcadia 2001 — ES-DE / arcadia.svg
+Entex - Adventure Vision — https://en.wikipedia.org/wiki/File:Entex_Adventure_Vision_Logo.png
+Epoch - Super Cassette Vision — ES-DE / scv.svg
+Fairchild - Channel F — ES-DE / channelf.svg
+FBNeo - Arcade Games — ES-DE / fbneo.svg
+Funtech - Super Acan — ES-DE / supracan.svg
+GamePark - GP32 — https://en.wikipedia.org/wiki/File:Gp32logo.png
+GCE - Vectrex — ES-DE / vectrex.svg
+Handheld Electronic Game — ES-DE / lcdgames.svg
+Hartung - Game Master — ES-DE / gmaster.svg
+LeapFrog - Leapster Learning Game System — Custom typesetting
+Magnavox - Odyssey2 — ES-DE / odyssey2.svg
+MAME — ES-DE / mame.svg
+Mattel - Intellivision — ES-DE / intellivision.svg
+Microsoft - MSX — ES-DE / msx.svg
+Microsoft - MSX2 — ES-DE / msx2.svg
+Microsoft - Xbox 360 — ES-DE / xbox360.svg
+Microsoft - Xbox One — ES-DE / xboxone.svg
+Microsoft - Xbox — ES-DE / xbox.svg
+NEC - PC Engine - TurboGrafx 16 — ES-DE / tg16.svg
+NEC - PC Engine CD - TurboGrafx-CD — ES-DE / tg-cd.svg
+NEC - PC Engine SuperGrafx — ES-DE / supergrafx.svg
+NEC - PC-98 — ES-DE / pc98.svg
+NEC - PC-FX — ES-DE / pcfx.svg
+Nintendo - Family Computer Disk System — ES-DE / fds.svg
+Nintendo - Family Computer — ES-DE / famicom.svg
+Nintendo - Game Boy Advance — ES-DE / gba.svg
+Nintendo - Game Boy Color — ES-DE / gbc.svg
+Nintendo - Game Boy — ES-DE / gb.svg
+Nintendo - GameCube — ES-DE / gc.svg
+Nintendo - New Nintendo 3DS — https://commons.wikimedia.org/wiki/File:New_Nintendo_3DS_logo.svg
+Nintendo - Nintendo 3DS — ES-DE / n3ds.svg
+Nintendo - Nintendo 64 — ES-DE / n64.svg
+Nintendo - Nintendo 64DD — ES-DE / n64dd.svg
+Nintendo - Nintendo DS — ES-DE / nds.svg
+Nintendo - Nintendo DSi — https://commons.wikimedia.org/wiki/File:Nintendo_DSi_logo.svg
+Nintendo - Nintendo Entertainment System — https://commons.wikimedia.org/wiki/File:NES_logo.svg
+Nintendo - Pokemon Mini — ES-DE / pokemini.svg
+Nintendo - Satellaview — ES-DE / satellaview.svg
+Nintendo - Sufami Turbo — ES-DE / sufami.svg
+Nintendo - Super Nintendo Entertainment System — https://commons.wikimedia.org/wiki/File:Super_Nintendo_Entertainment_System_logo.svg
+Nintendo - Switch — ES-DE / switch.svg
+Nintendo - Virtual Boy — ES-DE / virtualboy.svg
+Nintendo - Wii U — ES-DE / wiiu.svg
+Nintendo - Wii — ES-DE / wii.svg
+Philips - Videopac+ — https://en.wikipedia.org/wiki/File:Philips_Videopac%2B_G7400_Logo.png
+RCA - Studio II — https://commons.wikimedia.org/wiki/File:RCA_Studio_II_Logo.png
+ScummVM — ES-DE / scummvm.svg
+Sega - 32X — ES-DE / sega32x.svg
+Sega - Dreamcast — ES-DE / dreamcast.svg
+Sega - Game Gear — ES-DE / gamegear.svg
+Sega - Mark III — ES-DE / mark3.svg
+Sega - Master System - Mark III — ES-DE / mastersystem.svg
+Sega - Mega Drive - Genesis — https://github.com/RetroPie/es-theme-simple/blob/master/megadrive/art/megadrive.svg
+Sega - Mega-CD - Sega CD — ES-DE / megacd.svg
+Sega - PICO — https://en.wikipedia.org/wiki/File:Sega_Pico_Logo.jpg
+Sega - Saturn — ES-DE / saturn.svg
+Sega - SG-1000 — ES-DE / sg-1000.svg
+Sharp - X68000 — ES-DE / x68000.svg
+Sinclair - ZX 81 — ES-DE / zx81.svg
+Sinclair - ZX Spectrum +3 — Custom typesetting with ES-DE zxspectrum.svg
+Sinclair - ZX Spectrum — ES-DE / zxspectrum.svg
+SNK - Neo Geo CD — ES-DE / neogeocd.svg
+SNK - Neo Geo Pocket Color — ES-DE / ngpc.svg
+SNK - Neo Geo Pocket — ES-DE / ngp.svg
+SNK - Neo Geo — ES-DE / neogeo.svg
+Sony - PlayStation 2 — ES-DE / ps2.svg
+Sony - PlayStation 3 — ES-DE / ps3.svg
+Sony - PlayStation 4 — ES-DE / ps4.svg
+Sony - PlayStation Portable — ES-DE / psp.svg
+Sony - PlayStation Vita — ES-DE / psvita.svg
+Sony - PlayStation — https://commons.wikimedia.org/wiki/File:PlayStation_wordmark_(1994-2009).svg
+Spectravideo - SVI-318 - SVI-328 — ES-DE / spectravideo.svg
+The 3DO Company - 3DO — ES-DE / 3do.svg
+Thomson - MOTO — ES-DE / moto.svg
+Thomson - TO8D — ES-DE / to8.svg
+Tiger - Game.com — ES-DE / gamecom.svg
+Uzebox — ES-DE / uzebox.svg
+VTech - CreatiVision — ES-DE / crvision.svg
+VTech - V.Smile — ES-DE / vsmile.svg
+Watara - Supervision — ES-DE / supervision.svg

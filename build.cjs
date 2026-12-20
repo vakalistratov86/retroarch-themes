@@ -1,13 +1,13 @@
-const { createCanvas, Path2D, GlobalFonts } = require("@napi-rs/canvas"),
+const { createCanvas, Path2D, GlobalFonts, loadImage } = require("@napi-rs/canvas"),
   fs = require("fs"),
   path = require("path");
 const city = require(".//scene.cjs");
 const rows = [
-  ["night-air", "Ночной эфир", "Pixelify Sans", 600, "Объёмные пиксельные спрайты", "#ffdb63", "#f8efff"],
-  ["sakura", "Сакура", "Prata", 400, "Тушь и киноварные печати", "#a6322a", "#352632"],
-  ["neon-sunset", "Неоновый закат", "Russo One", 400, "Двухцветные неоновые трубки", "#6bfdff", "#fff3ff"],
-  ["silent-peaks", "Тихие вершины", "Nunito", 800, "Эмалевые походные значки", "#ffcb6b", "#f4f4d7"],
-  ["moon-base", "Лунная база", "IBM Plex Mono", 500, "Приборные пиктограммы", "#ff8144", "#e6f4ff"],
+  ["night-air", "Night Air", "Pixelify Sans", 600, "Pixel sprites", "#ffdb63", "#f8efff"],
+  ["sakura", "Sakura", "Prata", 400, "Brushwork and seals", "#a6322a", "#352632"],
+  ["neon-sunset", "Neon Sunset", "Russo One", 400, "Two-tone neon", "#6bfdff", "#fff3ff"],
+  ["silent-peaks", "Silent Peaks", "Nunito", 800, "Enamel pins", "#ffcb6b", "#f4f4d7"],
+  ["moon-base", "Moon Base", "IBM Plex Mono", 500, "Instrument panels", "#ff8144", "#e6f4ff"],
 ];
 let playing = false,
   g,
@@ -813,13 +813,14 @@ function menu(i) {
     g.fillText(s, x, y);
     g.restore();
   }
-  txt("Главное меню", 71, 57, i === 0 ? 37 : 30, fg);
+  txt("Main Menu", 71, 57, i === 0 ? 37 : 30, fg);
   txt("21:08", 1206, 57, 28, fg, "right");
   for (let n = 0; n < 5; n++) {
     let x = 159 + 111 * n,
       y = 182;
     loc(x, y, n === 0 ? 1.54 : 1, () => sym(i, n, n === 0));
   }
+  systems.forEach((system, n) => platformIcon(i, system, 716 + 111 * n, 182, 112));
   if (i === 0) r(128, 244, 62, 5, hi);
   if (i === 1) draw("M123 245Q158 239 193 244L174 246L186 247L133 248Z", hi);
   if (i === 2) {
@@ -830,7 +831,7 @@ function menu(i) {
   }
   if (i === 3) draw("M150 245L159 238L168 245L159 252Z", hi);
   if (i === 4) for (let k = 0; k < 8; k++) r(128 + 8 * k, 245, k < 5 ? 6 : 3, 4, hi);
-  for (const [j, label] of ["Загрузить игру", "Загрузить ядро", "Информация", "Конфигурации", "Выход"].entries()) {
+  for (const [j, label] of ["Load Content", "Load Core", "Information", "Configuration File", "Quit RetroArch"].entries()) {
     let y = 322 + j * 77;
     loc(159, y, j === 0 ? 1.07 : 0.74, () => sym(i, 5 + j, !j));
     txt(label, 222, y - 1, j === 0 ? [49, 40, 43, 47, 40][i] : [36, 30, 31, 34, 30][i], j === 0 ? hi : fg);
@@ -848,76 +849,33 @@ function rr(x, y, w, h, t, c, s, l) {
   p.roundRect(x, y, w, h, t);
   paint(p, c, s, l);
 }
-function consoleIcon(i, n, focus) {
-  if (i === 0) {
-    g.imageSmoothingEnabled = false;
-    loc(-64, -65, 2, () => city(g, n, "icon"));
-    return;
+// Keep the full area outside the lettering transparent. A thin keyline
+// separates dark letters from the wallpapers without a rectangular tile.
+const platforms = new Map();
+function platformIcon(i, system, x, y, size) {
+  const img = platforms.get(system);
+  const k = Math.min(98 / img.width, 51 / img.height);
+  const w = k * img.width, h = k * img.height;
+  g.save();
+  g.translate(x, y);
+  g.scale(size / 112, size / 112);
+  g.imageSmoothingQuality = "high";
+  const scale = g.getTransform().a;
+  const drawMark = () => g.drawImage(img, -w / 2, -h / 2, w, h);
+  g.shadowColor = ["#171133bd", "#48231e99", "#170733cc", "#0a292dbb", "#081421cc"][i];
+  g.shadowBlur = 3 * scale;
+  g.shadowOffsetY = 2 * scale;
+  drawMark();
+  g.shadowColor = "#fff";
+  g.shadowBlur = 0.6 * scale;
+  for (let j = 0; j < 8; j++) {
+    g.shadowOffsetX = 1.15 * scale * Math.cos(j * pi / 4);
+    g.shadowOffsetY = 1.15 * scale * Math.sin(j * pi / 4);
+    drawMark();
   }
-  let [white, a, b, d, ink, hot, alt] = palettes[i],
-    main = i === 1 ? (focus ? hot : ink) : i === 2 ? "#ff3cc4" : i === 3 ? "#ffeac3" : focus ? hot : "#d9e8ef";
-  let sub = i === 1 ? "#fff0d9" : i === 2 ? alt : i === 3 ? "#16433e" : "#101d2d",
-    edge = i === 4 ? "#d9e8ef" : main;
-  if (i === 3) {
-    draw(
-      "M-54 -19L-44 -32H44L54 -19V19L42 32H-42L-54 19Z",
-      focus ? "#dc5c24" : ["#bf6340", "#307675", "#d38641", "#4b6986", "#a78050"][n],
-      main,
-      3,
-    );
-    g.scale(0.86, 0.86);
-  }
-  g.lineWidth = 2;
-  g.lineCap = "round";
-  g.lineJoin = i === 4 ? "miter" : "round";
-  if (i === 4) {
-    line("M-48 -15V-28H-35M35 28H48V15", focus ? hot : "#7996a7", 2);
-  }
-  function shape(p) {
-    if (i === 2) {
-      g.shadowBlur = 14;
-      g.shadowColor = main;
-      draw(p, "#1c0c36", main, 4.2);
-      g.shadowBlur = 0;
-      line(p, "#ffeaff", 1.2);
-    } else draw(p, i === 4 ? "#102333" : main, main, i === 4 ? 3 : 2);
-  }
-  function detail(p, w = 3, other = false) {
-    let col = i === 4 ? (other ? hot : edge) : i === 2 ? (other ? "#fb72ed" : sub) : sub;
-    if (i === 2) {
-      g.shadowBlur = 9;
-      g.shadowColor = col;
-      line(p, col, w + 1.5);
-      g.shadowBlur = 0;
-      line(p, "#f9ffff", 1);
-    } else line(p, col, w);
-  }
-  if (n === 0) {
-    shape("M-40 -21H40V22H-40Z");
-    detail("M-40 5H40 M14 -21V22 M29 -21V22 M-32 -13H5V-2H-32Z", 2.4);
-    detail("M-32 13h3 M-22 13h8 M-8 13h8", 4, true);
-    for (let y = -15; y < 4; y += 5) detail("M18 " + y + "h7", 2);
-  } else if (n === 1) {
-    shape("M-40 -8L-31 -21H31L40 -8V16L34 21H-34L-40 16Z");
-    detail("M-34 7H34 M-23 -13H23 M-12 -2H12", 3);
-    detail("M-25 0v-6 M25 0v-6", 6, true);
-    detail("M-25 14h17M8 14h17", 5);
-  } else if (n === 2) {
-    shape("M-41 -6Q-41 -13 -26 -13Q-19 -23 0 -23Q19 -23 26 -13Q41 -13 41 -6V11L35 20H-35L-41 11Z");
-    detail("M-26 -11 C-34 12 34 12 26 -11 M-15 -8H15", 2.8);
-    detail("M-24 13H-10M10 13H24", 4);
-    detail("M-33 -2V2", 4, true);
-  } else if (n === 3) {
-    shape("M-39 -14L-34 -21H34L39 -14V17L35 21H-35L-39 17Z");
-    detail("M-34 9H34 M-23 15h13M10 15h13", 3);
-    detail("M-18 -6A18 12 0 1 1 18 -6A18 12 0 1 1 -18 -6Z", 2.8);
-    detail("M-30 1h2 M28 1h2", 5, true);
-    detail("M0 -9V-3 M-3 -6H3", 2, true);
-  } else {
-    shape("M-29 -27H29V14H-29Z M-34 14H34V24H-34Z");
-    detail("M-22 -20H22V6H-22Z M7 19H22", 3);
-    detail("M-14 -13L-9 -9L-14 -5 M-3 -5H5", 2.5, true);
-  }
+  g.shadowColor = "transparent";
+  drawMark();
+  g.restore();
 }
 function stamp(i, x, y, s, c) {
   loc(x, y, s, () => {
@@ -1120,7 +1078,7 @@ const systems = [
   "Sony - PlayStation",
   "DOS",
 ];
-const styles = ["Пиксельная", "Японская", "Ретровейв", "Природа", "Космос"];
+const styles = ["Pixel art", "Japanese", "Synthwave", "Nature", "Space"];
 const groups = [
   "retroarch lakka",
   "settings setting subsetting core-options menu_apply_cog menu_drivers",
@@ -1333,12 +1291,13 @@ function generate(i) {
     }
   }
   let inserts = {};
-  systems.forEach((system, n) => {
-    let cv = surface(112, 112, 2);
-    g.translate(56, 56);
-    consoleIcon(i, n, true);
+  for (const system of platforms.keys()) {
+    const cv = surface(112, 112, 2);
+    platformIcon(i, system, 56, 56, 112);
     save("png/" + system, cv);
-    cv = surface(64, 64, 4);
+  }
+  systems.forEach((system, n) => {
+    let cv = surface(64, 64, 4);
     g.translate(32, 32);
     mini(0, 0, 1.3, true, n);
     save("png/" + system + "-content", cv);
@@ -1365,4 +1324,10 @@ function generate(i) {
   );
   console.log(name);
 }
-for (let i = 0; i < rows.length; i++) generate(i);
+async function build() {
+  for (const file of fs.readdirSync("platforms").sort()) {
+    if (file.endsWith(".png")) platforms.set(path.basename(file, ".png"), await loadImage(path.join("platforms", file)));
+  }
+  for (let i = 0; i < rows.length; i++) generate(i);
+}
+build().catch(error => { console.error(error); process.exitCode = 1; });

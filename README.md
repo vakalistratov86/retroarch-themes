@@ -1,44 +1,60 @@
-# RetroArch XMB · Пять тем для Apple TV
+# RetroArch Themes for Apple TV
 
-Каждая тема включает свои значки меню и консолей, кириллический шрифт, фоны главного меню и библиотеки, пять шаблонов для обложек. Обложка выбранной игры становится этикеткой на картридже. Личные изображения обрабатываются на NAS.
+Five XMB themes with custom menu icons, fonts with Latin and Cyrillic support, and color wordmarks on transparent backgrounds. Each ZIP contains **107 transparent playlist logos**, 120 menu icons, five content icons and two 1080p wallpapers.
 
-Откройте **Retro Library 1.6.2 → Конфигурации → Каталог тем**. Выберите тему, подтвердите передачу и после проверки файлов полностью перезапустите RetroArch. Для отката используйте **Вернуть исходную** рядом с каталогом. Положение элементов, выделение и размеры текста зависят от XMB. Ниже показаны макеты.
+[Download the packs](https://github.com/vakalistratov86/retroarch-themes/releases/latest) · [Platform credits](ATTRIBUTION.txt) · [Retro Library](https://github.com/vakalistratov86/retro-library)
 
-### Ночной эфир · Pixelify Sans
+## Gallery
 
-Пиксельный город, луна и цветные спрайты.
+Select an English preview to download its ZIP. These previews are rendered from the theme assets. RetroArch controls the final layout, text size, language and selection effects.
 
-[![Ночной эфир](catalog/night-air/preview-f5615f86c16858fe570493dd48dd00b4443b73ce8b296d810e1c24f6bcb99d3d.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.0.1/night-air-2.0.1.zip)
+### Night Air · Pixelify Sans
 
-### Сакура · Prata
+A pixel skyline under a full moon, with bright sprite icons.
 
-Светлая бумага, цветущие ветви и значки в стиле печатей.
+[![Night Air main menu with five playlist logos](catalog/night-air/preview-df1a5e0e7302f7692690e949b117c9fbe49c95df71498dc9621d708b77600744.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.1.0/night-air-2.1.0.zip)
 
-[![Сакура](catalog/sakura/preview-e33434e9b323a649f3cf799f9f131a3431e731ea39fe6b05be45f33f79136bb0.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.0.1/sakura-2.0.1.zip)
+### Sakura · Prata
 
-### Неоновый закат · Russo One
+Cherry blossoms, warm paper tones and ink silhouettes.
 
-Неоновые контуры и яркие метки на тёмных корпусах.
+[![Sakura main menu with five playlist logos](catalog/sakura/preview-02baedda8d6d83b48351fc9a56ad6a52f9b97e0ed4b8c163e44169058e7dd894.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.1.0/sakura-2.1.0.zip)
 
-[![Неоновый закат](catalog/neon-sunset/preview-0ed193500c513ee57b806f1e7ff1c3841db50e1c612a2bc7950396e0540bef32.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.0.1/neon-sunset-2.0.1.zip)
+### Neon Sunset · Russo One
 
-### Тихие вершины · Nunito
+A glowing horizon with neon outlines in pink and cyan.
 
-Горное озеро, эмалевые значки и лесные мотивы.
+[![Neon Sunset main menu with five playlist logos](catalog/neon-sunset/preview-f8be10ec0281aed2104ca96127eac356892e429773c0aba8c85a98bfa72598c8.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.1.0/neon-sunset-2.1.0.zip)
 
-[![Тихие вершины](catalog/silent-peaks/preview-15cd20f6126bb987fb5a0c78079fe0ec432c37fd51b20a0c99c20d5442ddea83.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.0.1/silent-peaks-2.0.1.zip)
+### Silent Peaks · Nunito
 
-### Лунная база · IBM Plex Mono
+A mountain lake framed by trees, with enamel-style icons.
 
-Лунная станция и приборные пиктограммы.
+[![Silent Peaks main menu with five playlist logos](catalog/silent-peaks/preview-a201d6ef94e96386f6b138fa038e91095cff001a852f533272e87c7d836cdbdc.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.1.0/silent-peaks-2.1.0.zip)
 
-[![Лунная база](catalog/moon-base/preview-a10b77fff3d2eb6c177758b915e8832559683a74c6936e3b59500a09e632395a.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.0.1/moon-base-2.0.1.zip)
+### Moon Base · IBM Plex Mono
 
-## Installation
+A lunar station with fine instrument markings and orange highlights.
 
-Install through [Retro Library](https://github.com/vakalistratov86/retro-library) 1.6.2 or later, or download a [standalone ZIP](https://github.com/vakalistratov86/retroarch-themes/releases/tag/v2.0.1). Each pack includes 130 icons, a TrueType font with its OFL license, two wallpapers and five transparent shell templates. NES, SNES and Mega Drive use different cartridge outlines. The PlayStation design is a fictional cartridge with disc details. DOS uses a floppy disk.
+[![Moon Base main menu with five playlist logos](catalog/moon-base/preview-900019f1651811b6138fad4e78c14022225ae1fe0cb5fbcb9cfd1661bba8e184.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.1.0/moon-base-2.1.0.zip)
 
-For manual setup, back up your existing Custom icons and menu configuration. Copy the contents of the pack's `png/` into `assets/xmb/custom/png/`. Set the menu driver to XMB, choose Custom icons, select the supplied font and menu wallpaper, and disable the menu shader. For dynamic wallpapers copy `playlist.png` under each playlist's name in the configured wallpaper directory. Retro Library handles local cartridge composition and transfer automatically. Only the selected games receive generated thumbnails.
+## Install with Retro Library
+
+1. Use [Retro Library 1.7.1 or later](https://github.com/vakalistratov86/retro-library). Open RetroArch on Apple TV and keep its file server available.
+2. Open **Configurations → Theme catalog** in Retro Library. Choose a theme, review its preview and confirm the transfer.
+3. After verification, fully quit and reopen RetroArch to reload cached textures. To switch back, choose **Restore original** in the catalog.
+
+Retro Library matches logos to RetroArch playlist names. For example, the PlayStation playlist uses `Sony - PlayStation.png`. Four systems have custom lettering or a composite mark. See [the full list](ATTRIBUTION.txt) for sources and adjustments.
+
+### Game artwork
+
+Retro Library builds three thumbnail views locally from your covers, title screens and gameplay images. NES, SNES and Mega Drive each have a distinct cartridge shape. PlayStation uses a stylized shell with disc details. DOS uses a floppy disk. Use **Start** to open the full-screen preview, then **Search** (RetroPad X) to cycle through the views.
+
+Logo coverage is independent of upload and emulator support. The five systems above have dedicated shell templates. The ZIP files contain no games, BIOS files, game screenshots or personal artwork.
+
+## Manual installation
+
+Back up your existing Custom icons and menu configuration. Copy the contents of the pack's `png/` into `assets/xmb/custom/png/`. Set the menu driver to XMB, choose Custom icons, select the supplied font and menu wallpaper, and disable the menu shader. For dynamic wallpapers copy `playlist.png` under each playlist's name in the configured wallpaper directory. Retro Library handles local cartridge composition and transfer automatically. Only the selected games receive generated thumbnails.
 
 ## Catalog and builds
 
@@ -53,4 +69,4 @@ node build.cjs
 python package.py
 ```
 
-Generated files go to `out/`. Check the generated manifest before publishing. The five 976 × 896 transparent PNG shells use pixel coordinates [x, y, width, height] in `labels.json` for their labels. The generator needs no ROMs or personal artwork. Font binaries under `fonts/` come from [Google Fonts](https://github.com/google/fonts) and include their respective OFL notices. Pixelify Sans and Nunito use static instances at weights 600 and 800. Night Air maps Cyrillic О (U+041E) and П (U+041F) to the font's O and Pi outlines. The packer checks all 66 Russian letters at three sizes with no system fallback. The source and original artwork use the [MIT license](LICENSE).
+Generated files go to `out/`. Check the generated manifest before publishing. The five 976 × 896 transparent PNG shells use pixel coordinates [x, y, width, height] in `labels.json` for their labels. The generator needs no ROMs or personal artwork. Font binaries under `fonts/` come from [Google Fonts](https://github.com/google/fonts) and include their respective OFL notices. Pixelify Sans and Nunito use static instances at weights 600 and 800. Night Air maps Cyrillic O (U+041E) and Pe (U+041F) to the font's O and Pi outlines. The packer checks all 66 Russian letters at three sizes with no system fallback. The build tools and original artwork use the [MIT license](LICENSE). Third-party logos and fonts retain their respective rights. See [credits](ATTRIBUTION.txt).
