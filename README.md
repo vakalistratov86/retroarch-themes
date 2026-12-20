@@ -1,4 +1,4 @@
-# RetroArch themes • Night Air
+# RetroArch themes • Каталог Retro Library
 
 ![Night Air pixel artwork](night-air/preview.png)
 
@@ -6,7 +6,19 @@
 
 ## Retro Library
 
-В [Retro Library](https://github.com/vakalistratov86/retro-library) откройте «Конфигурации» → «Тема меню», выберите «Ночной эфир» и примените тему. Понадобится перезапуск RetroArch. Вариант «Исходная» возвращает настройки оформления из снимка перед установкой. Изображения игр создаются только из своей локальной библиотеки.
+В [Retro Library](https://github.com/vakalistratov86/retro-library) версии 1.5.0 и выше откройте «Конфигурации» → «Каталог тем». Выберите оформление и подтвердите установку. После передачи перезапустите RetroArch. Вариант «Исходная» возвращает параметры оформления из снимка перед установкой. Изображения игр создаются только из своей локальной библиотеки.
+
+Каталог включает исходное оформление, «Ночной эфир» с пятью фонами по системам и 12 вариантов с собственным фоном и цветом текста. Варианты используют общие значки, шрифт и рамку телевизора из [Night Air 1.0.0](https://github.com/vakalistratov86/retroarch-themes/releases/tag/v1.0.0). Превью иллюстрируют стиль. Положение элементов зависит от версии XMB и настроек приставки.
+
+## Publishing new looks
+
+Retro Library reads [catalog.json](catalog.json) from the main branch at startup, every 15 minutes and on manual refresh. New looks do not require a Retro Library release.
+
+1. Add a unique lowercase slug to `ids` and a matching design to `list` in [catalog.cjs](catalog.cjs). Keep existing IDs stable. The IDs `original` and `night-air` are reserved.
+2. With the canvas dependency below installed, run `node catalog.cjs`. Commit the manifest and the new PNG files together. Keep the previous files available for older cached manifests.
+3. Alternatively, supply your own 16:9 PNG preview and wallpaper. Place them in `catalog/<id>/` as `preview-<sha256>.png` and `wallpaper-<sha256>.png`. Use lowercase SHA-256 of each file. Include `id`, `name`, `style`, `preview`, `wallpaper` and `color` (six hex digits for the XMB text color) in the schema 1 manifest. Limit previews to 2 MiB and wallpapers to 8 MiB. A 1920 × 1080 wallpaper and 640 × 360 preview are recommended.
+
+Catalog entries contain artwork and text only. They cannot select external download URLs, supply device paths or run code. Do not include game files, screenshots from a private library or device settings.
 
 ## Manual setup
 
