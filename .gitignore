@@ -1,0 +1,6 @@
+node_modules/
+*.zip
+*.cfg
+*.lpl
+*.log
+.env
