@@ -4,11 +4,14 @@ import json
 from pathlib import Path
 import zipfile
 
-VERSION = '2.0.0'
+from check_fonts import verify
+
+VERSION = '2.0.1'
 catalog = []
 for key in ('night-air', 'sakura', 'neon-sunset', 'silent-peaks', 'moon-base'):
     root = Path('out') / key
     font = Path('fonts') / key
+    verify((font / 'font.ttf').read_bytes())
     dest = Path('catalog') / key
     dest.mkdir(exist_ok=True, parents=True)
     metadata = json.loads((root / 'meta.json').read_text('utf-8'))
