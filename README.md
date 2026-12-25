@@ -1,12 +1,20 @@
 # RetroArch Themes for Apple TV
 
-Five XMB themes with custom menu icons, fonts with Latin and Cyrillic support, and color wordmarks on transparent backgrounds. Each ZIP contains **107 transparent playlist logos**, 120 menu icons, five content icons and two 1080p wallpapers.
+Six XMB themes with custom menu icons, fonts with Latin and Cyrillic support, and color wordmarks on transparent backgrounds. Each theme ZIP contains **107 transparent playlist logos**, 120 menu icons, five content icons and two 1080p wallpapers.
 
-[Download the packs](https://github.com/vakalistratov86/retroarch-themes/releases/latest) · [Platform credits](ATTRIBUTION.txt) · [Retro Library](https://github.com/vakalistratov86/retro-library)
+[Download the packs](https://github.com/vakalistratov86/retroarch-themes/releases) · [Platform credits](ATTRIBUTION.txt) · [Retro Library](https://github.com/vakalistratov86/retro-library)
 
 ## Gallery
 
 Select an English preview to download its ZIP. These previews are rendered from the theme assets. RetroArch controls the final layout, text size, language and selection effects.
+
+### After Credits · Alegreya Sans Bold
+
+A traveller in a red cloak discovers an abandoned arcade at sunset. In the playlist, the opening of a stone arch frames the valley on the left and leaves the right side clear for your games.
+
+[![After Credits main menu with five playlist logos](catalog/after-credits/preview-ee28f9bf40cb50139d1c30c19d9a27c93fa61302df67f1c09869d02c06838ad8.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.2.0/after-credits-2.2.0.zip)
+
+[See the five aged media templates and six optional playlist scenes](after-credits/README.md)
 
 ### Night Air · Pixelify Sans
 
@@ -48,7 +56,7 @@ Retro Library matches logos to RetroArch playlist names. For example, the PlaySt
 
 ### Game artwork
 
-Retro Library builds three thumbnail views locally from your covers, title screens and gameplay images. NES, SNES and Mega Drive each have a distinct cartridge shape. PlayStation uses a stylized shell with disc details. DOS uses a floppy disk. Use **Start** to open the full-screen preview, then **Search** (RetroPad X) to cycle through the views.
+Retro Library builds three thumbnail views locally from your covers, title screens and gameplay images. NES, SNES and Mega Drive each have a distinct cartridge shape. PlayStation uses a CD jewel case in After Credits and a stylized shell with disc details in the other themes. DOS uses a floppy disk. Use **Start** to open the full-screen preview, then **Search** (RetroPad X) to cycle through the available views.
 
 Logo coverage is independent of upload and emulator support. The five systems above have dedicated shell templates. The ZIP files contain no games, BIOS files, game screenshots or personal artwork.
 
@@ -68,5 +76,7 @@ python -m pip install fonttools Pillow
 node build.cjs
 python package.py
 ```
+
+The release map in `package.py` keeps unchanged themes on their existing versions. After Credits also produces a separate `after-credits-wallpapers-2.2.0.zip` for manual XMB setups. Only the standard pack belongs in the catalog.
 
 Generated files go to `out/`. Check the generated manifest before publishing. The five 976 × 896 transparent PNG shells use pixel coordinates [x, y, width, height] in `labels.json` for their labels. The generator needs no ROMs or personal artwork. Font binaries under `fonts/` come from [Google Fonts](https://github.com/google/fonts) and include their respective OFL notices. Pixelify Sans and Nunito use static instances at weights 600 and 800. Night Air maps Cyrillic O (U+041E) and Pe (U+041F) to the font's O and Pi outlines. The packer checks all 66 Russian letters at three sizes with no system fallback. The build tools and original artwork use the [MIT license](LICENSE). Third-party logos and fonts retain their respective rights. See [credits](ATTRIBUTION.txt).

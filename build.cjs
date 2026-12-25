@@ -2,12 +2,14 @@ const { createCanvas, Path2D, GlobalFonts, loadImage } = require("@napi-rs/canva
   fs = require("fs"),
   path = require("path");
 const city = require(".//scene.cjs");
+const expedition = require("./after-credits/scene.cjs");
 const rows = [
   ["night-air", "Night Air", "Pixelify Sans", 600, "Pixel sprites", "#ffdb63", "#f8efff"],
   ["sakura", "Sakura", "Prata", 400, "Brushwork and seals", "#a6322a", "#352632"],
   ["neon-sunset", "Neon Sunset", "Russo One", 400, "Two-tone neon", "#6bfdff", "#fff3ff"],
   ["silent-peaks", "Silent Peaks", "Nunito", 800, "Enamel pins", "#ffcb6b", "#f4f4d7"],
   ["moon-base", "Moon Base", "IBM Plex Mono", 500, "Instrument panels", "#ff8144", "#e6f4ff"],
+  ["after-credits", "After Credits", "Alegreya Sans", 700, "Expedition gear", "#ffda83", "#fff3d8"],
 ];
 let playing = false,
   g,
@@ -643,6 +645,10 @@ const glyph = [
   ["M-8 -18A20 20 0 1 0 8 -18", "M0 -22V-2", ""],
 ];
 function sym(i, n, focus) {
+  if (rows[i][0] === expedition.id) {
+    expedition.icon(g, expedition.menuIcons[n]);
+    return;
+  }
   const [p, d, e] = glyph[n],
     active = rows[i][5],
     c = rows[i][6];
@@ -802,6 +808,11 @@ function menu(i) {
     g.fillStyle = color;
     g.textAlign = align;
     g.textBaseline = "middle";
+    if (rows[i][0] === expedition.id) {
+      g.shadowColor = "#0b081dea";
+      g.shadowBlur = 5;
+      g.shadowOffsetY = 2;
+    }
     if (i === 0) {
       g.shadowColor = "#080c22";
       g.shadowOffsetY = 3;
@@ -834,7 +845,7 @@ function menu(i) {
   for (const [j, label] of ["Load Content", "Load Core", "Information", "Configuration File", "Quit RetroArch"].entries()) {
     let y = 322 + j * 77;
     loc(159, y, j === 0 ? 1.07 : 0.74, () => sym(i, 5 + j, !j));
-    txt(label, 222, y - 1, j === 0 ? [49, 40, 43, 47, 40][i] : [36, 30, 31, 34, 30][i], j === 0 ? hi : fg);
+    txt(label, 222, y - 1, j === 0 ? [49, 40, 43, 47, 40, 46][i] : [36, 30, 31, 34, 30, 35][i], j === 0 ? hi : fg);
   }
 }
 const palettes = [
@@ -862,7 +873,7 @@ function platformIcon(i, system, x, y, size) {
   g.imageSmoothingQuality = "high";
   const scale = g.getTransform().a;
   const drawMark = () => g.drawImage(img, -w / 2, -h / 2, w, h);
-  g.shadowColor = ["#171133bd", "#48231e99", "#170733cc", "#0a292dbb", "#081421cc"][i];
+  g.shadowColor = ["#171133bd", "#48231e99", "#170733cc", "#0a292dbb", "#081421cc", "#120b22e6"][i];
   g.shadowBlur = 3 * scale;
   g.shadowOffsetY = 2 * scale;
   drawMark();
@@ -1078,7 +1089,7 @@ const systems = [
   "Sony - PlayStation",
   "DOS",
 ];
-const styles = ["Pixel art", "Japanese", "Synthwave", "Nature", "Space"];
+const styles = ["Pixel art", "Japanese", "Synthwave", "Nature", "Space", "Lost worlds"];
 const groups = [
   "retroarch lakka",
   "settings setting subsetting core-options menu_apply_cog menu_drivers",
@@ -1190,7 +1201,7 @@ function extra(i, id) {
   g.fillStyle = fg;
   g.fillText(label, 0, 0, 46);
 }
-function generate(i) {
+async function generate(i) {
   const hi = rows[i][5],
     fg = rows[i][6];
   function rect(x, y, w, h, r, c, s, l) {
@@ -1255,6 +1266,7 @@ function generate(i) {
 
   let [id, name, font] = rows[i],
     dir = "out/" + id + "/";
+  const isExpedition = id === expedition.id;
   fs.mkdirSync(dir + "png", { recursive: true });
   fs.mkdirSync(dir + "shells", { recursive: true });
   GlobalFonts.registerFromPath("fonts/" + id + "/font.ttf", "Face" + i);
@@ -1273,14 +1285,17 @@ function generate(i) {
     let cv = surface(1280, 720, 1.5);
     seed = 4089 + i;
     playing = playlist;
-    [night, sakura, neon, peaks, moon][i]();
+    if (isExpedition) await expedition.wallpaper(g, playlist ? "passage" : "arcade");
+    else [night, sakura, neon, peaks, moon][i]();
     if (playlist) {
-      let fade = g.createLinearGradient(380, 0, 800, 0),
-        tone = ["#100e30", "#fff0df", "#16082d", "#053438", "#0b1525"][i];
-      fade.addColorStop(0, tone + "00");
-      fade.addColorStop(0.76, tone + "77");
-      fade.addColorStop(1, tone + "00");
-      r(380, 0, 420, 720, fade);
+      if (!isExpedition) {
+        let fade = g.createLinearGradient(380, 0, 800, 0),
+          tone = ["#100e30", "#fff0df", "#16082d", "#053438", "#0b1525"][i];
+        fade.addColorStop(0, tone + "00");
+        fade.addColorStop(0.76, tone + "77");
+        fade.addColorStop(1, tone + "00");
+        r(380, 0, 420, 720, fade);
+      }
       save("playlist", cv);
     } else {
       save("menu", cv);
@@ -1291,6 +1306,14 @@ function generate(i) {
     }
   }
   let inserts = {};
+  if (isExpedition) {
+    fs.mkdirSync(dir + "wallpapers", { recursive: true });
+    for (const [system, scene] of expedition.wallpapers(systems)) {
+      const cv = surface(1280, 720, 1.5);
+      await expedition.wallpaper(g, scene);
+      save("wallpapers/" + system, cv);
+    }
+  }
   for (const system of platforms.keys()) {
     const cv = surface(112, 112, 2);
     platformIcon(i, system, 56, 56, 112);
@@ -1299,11 +1322,12 @@ function generate(i) {
   systems.forEach((system, n) => {
     let cv = surface(64, 64, 4);
     g.translate(32, 32);
-    mini(0, 0, 1.3, true, n);
+    if (isExpedition) expedition.content(g, n);
+    else mini(0, 0, 1.3, true, n);
     save("png/" + system + "-content", cv);
     cv = surface(488, 448, 2);
     g.translate(244, 224);
-    const [x, y, w, h] = cart(i, n);
+    const [x, y, w, h] = isExpedition ? expedition.shell(g, n) : cart(i, n);
     inserts[system] = [(x + 244) * 2, (y + 224) * 2, w * 2, h * 2];
     save("shells/" + system, cv);
   });
@@ -1311,7 +1335,8 @@ function generate(i) {
   for (let id of require("./icons.json")) {
     const c = surface(72, 72, 3);
     g.translate(36, 36);
-    if (id === "default" || id === "default-content") miniDefault();
+    if (isExpedition) expedition.icon(g, id);
+    else if (id === "default" || id === "default-content") miniDefault();
     else extra(i, id);
     function miniDefault() {
       sym(i, 4, false);
@@ -1328,6 +1353,6 @@ async function build() {
   for (const file of fs.readdirSync("platforms").sort()) {
     if (file.endsWith(".png")) platforms.set(path.basename(file, ".png"), await loadImage(path.join("platforms", file)));
   }
-  for (let i = 0; i < rows.length; i++) generate(i);
+  for (let i = 0; i < rows.length; i++) await generate(i);
 }
 build().catch(error => { console.error(error); process.exitCode = 1; });
