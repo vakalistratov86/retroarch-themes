@@ -61,5 +61,8 @@
       "preview": "ee28f9bf40cb50139d1c30c19d9a27c93fa61302df67f1c09869d02c06838ad8",
       "pack": "79bfbc4efa1319acde5b60cca76fe8e5b3fb9f25fe16c3c0ad9fd1eaae893d38"
     }
-  ]
+  ],
+  "wallpapers": {
+    "79bfbc4efa1319acde5b60cca76fe8e5b3fb9f25fe16c3c0ad9fd1eaae893d38": "b631eef133901a9a76bd689de3e2e0db475f986ecf75ea13968bdea0f30c352c"
+  }
 }

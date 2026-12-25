@@ -32,6 +32,7 @@ assert len(menu_icons) == 120
 Path('out/platforms.json').write_text(json.dumps([p.stem for p in platforms], indent=2) + '\n')
 
 catalog = []
+wallpapers = {}
 for key, version in RELEASES.items():
     root = Path('out') / key
     font = Path('fonts') / key
@@ -61,10 +62,14 @@ for key, version in RELEASES.items():
     catalog.append(dict(metadata, release=version, preview=digest, pack=hashlib.sha256(archive.read_bytes()).hexdigest()))
 
     if key == 'after-credits':
-        # Retro Library's allowlist admits only menu.png and playlist.png as backgrounds.
+        # Leave the main ZIP and each schema 2 row readable by older clients.
         names = systems | {'Nintendo - Game Boy'}
         scenes = {f'{name}.png': root / 'wallpapers' / f'{name}.png' for name in names}
-        write_archive(root.parent / f'{key}-wallpapers-{version}.zip', scenes)
+        companion = root.parent / f'{key}-wallpapers-{version}.zip'
+        assert sum(p.stat().st_size for p in scenes.values()) <= 32 * 1024**2, key
+        write_archive(companion, scenes)
+        assert companion.stat().st_size <= 16 * 1024**2, key
+        wallpapers[catalog[-1]['pack']] = hashlib.sha256(companion.read_bytes()).hexdigest()
 
-manifest = json.dumps(dict(schema=2, themes=catalog), ensure_ascii=False, indent=2)
+manifest = json.dumps(dict(schema=2, themes=catalog, wallpapers=wallpapers), ensure_ascii=False, indent=2)
 Path('catalog.json').write_bytes((manifest + '\n').encode('utf-8'))

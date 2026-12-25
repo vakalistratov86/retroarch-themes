@@ -10,11 +10,11 @@ Select an English preview to download its ZIP. These previews are rendered from 
 
 ### After Credits · Alegreya Sans Bold
 
-A traveller in a red cloak discovers an abandoned arcade at sunset. In the playlist, the opening of a stone arch frames the valley on the left and leaves the right side clear for your games.
+A traveller in a red cloak discovers an abandoned arcade at sunset. Each playlist takes the traveller to a different ruin, from an autumn forest to a frozen lake.
 
 [![After Credits main menu with five playlist logos](catalog/after-credits/preview-ee28f9bf40cb50139d1c30c19d9a27c93fa61302df67f1c09869d02c06838ad8.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.2.0/after-credits-2.2.0.zip)
 
-[See the five aged media templates and six optional playlist scenes](after-credits/README.md)
+[See the five aged media templates and six automatic playlist backgrounds](after-credits/README.md)
 
 ### Night Air · Pixelify Sans
 
@@ -48,9 +48,11 @@ A lunar station with fine instrument markings and orange highlights.
 
 ## Install with Retro Library
 
-1. Use [Retro Library 1.7.1 or later](https://github.com/vakalistratov86/retro-library). Open RetroArch on Apple TV and keep its file server available.
+1. Use [Retro Library 1.8.0 or later](https://github.com/vakalistratov86/retro-library) for automatic playlist backgrounds. Open RetroArch on Apple TV and keep its file server available.
 2. Open **Configurations → Theme catalog** in Retro Library. Choose a theme, review its preview and confirm the transfer.
 3. After verification, fully quit and reopen RetroArch to reload cached textures. To switch back, choose **Restore original** in the catalog.
+
+For an existing After Credits installation, refresh the catalog and choose **Check files** once after upgrading Retro Library. XMB switches scenes locally when you change playlists. Versions 1.7.1 and 1.7.2 use the shared playlist background.
 
 Retro Library matches logos to RetroArch playlist names. For example, the PlayStation playlist uses `Sony - PlayStation.png`. Four systems have custom lettering or a composite mark. See [the full list](ATTRIBUTION.txt) for sources and adjustments.
 
@@ -77,6 +79,6 @@ node build.cjs
 python package.py
 ```
 
-The release map in `package.py` keeps unchanged themes on their existing versions. After Credits also produces a separate `after-credits-wallpapers-2.2.0.zip` for manual XMB setups. Only the standard pack belongs in the catalog.
+The release map in `package.py` keeps unchanged themes on their existing versions. The optional top-level `wallpapers` map in schema 2 links a theme ZIP's SHA-256 to the SHA-256 of `<id>-wallpapers-<release>.zip` in the same release. Older clients ignore the map. Publish both archives before updating the catalog. Each companion contains static 16:9 PNGs named after RetroArch playlists at the ZIP root. Retro Library uses `playlist.png` for supported systems without a dedicated image.
 
 Generated files go to `out/`. Check the generated manifest before publishing. The five 976 × 896 transparent PNG shells use pixel coordinates [x, y, width, height] in `labels.json` for their labels. The generator needs no ROMs or personal artwork. Font binaries under `fonts/` come from [Google Fonts](https://github.com/google/fonts) and include their respective OFL notices. Pixelify Sans and Nunito use static instances at weights 600 and 800. Night Air maps Cyrillic O (U+041E) and Pe (U+041F) to the font's O and Pi outlines. The packer checks all 66 Russian letters at three sizes with no system fallback. The build tools and original artwork use the [MIT license](LICENSE). Third-party logos and fonts retain their respective rights. See [credits](ATTRIBUTION.txt).
