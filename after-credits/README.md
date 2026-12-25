@@ -16,11 +16,15 @@ The [standard pack](https://github.com/vakalistratov86/retroarch-themes/releases
 
 ![NES playlist mockup with a gently turned cartridge](nes-preview.png)
 
-With Retro Library 1.8.1, NES, SNES and Mega Drive cartridges turn 25° toward the game list. A single camera projects the fitted label and the case. On NES, the lens is level so the top and bottom converge toward the far left. The near right edge appears larger. The jewel case, floppy disk and screenshots remain straight. XMB displays static PNGs.
+With [Retro Library 1.8.2](https://github.com/vakalistratov86/retro-library/releases/tag/v1.8.2), all five media types turn 25° toward the game list. The case and fitted artwork share one perspective. On NES, PlayStation and DOS the camera is level. The top and bottom edges converge toward the far left, making the near right edge appear larger. Title screens and gameplay frames stay straight. XMB displays static PNGs.
+
+![PC floppy and PlayStation jewel case at 25 degrees](pc-ps-preview.png)
+
+The renderer scales the visible rim using the thickness and width of a [3.5-inch floppy](https://xemstudio.com/objects/3-5-inch-floppy-disk-90-mm/) (3.3 mm thick, 90 mm wide) and a [single CD case](https://www.deltamedia.com/collections/cd-jewel-cases/products/copy-of-10-4mm-cd-jewel-case-with-black-tray-holds-2) (10.4 mm thick, 142 mm wide). The floppy keeps its clipped corner. The case shows the clear lid, its catches and the black tray.
 
 ![The five media types with fictional games and locally composed previews](media-preview.png)
 
-These examples use synthetic covers, title screens and game frames. They illustrate the output of [Retro Library's renderer](https://github.com/vakalistratov86/retro-library/blob/v1.8.1/themes.py). The original 2.2.0 ZIP contains empty templates. The NAS fills them from your own library for the games you select. After upgrading the app, sync your selected games or choose **Check files** to refresh the previews.
+These examples use synthetic covers, title screens and game frames. They illustrate the output of [Retro Library's renderer](https://github.com/vakalistratov86/retro-library/blob/v1.8.2/cartridges.py). The original 2.2.0 ZIP contains empty templates. The NAS fills them from your own library for the games you select. After upgrading the app, sync your selected games or choose **Check files** to refresh the previews.
 
 | System | Physical reference | Cover placement |
 | --- | --- | --- |
