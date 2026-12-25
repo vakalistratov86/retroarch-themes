@@ -14,9 +14,13 @@ The [standard pack](https://github.com/vakalistratov86/retroarch-themes/releases
 
 ## Game artwork
 
+![NES playlist mockup with a gently turned cartridge](nes-preview.png)
+
+With Retro Library 1.8.1, NES, SNES and Mega Drive cartridges turn 25° toward the game list. A single camera projects the fitted label and the case. On NES, the lens is level so the top and bottom converge toward the far left. The near right edge appears larger. The jewel case, floppy disk and screenshots remain straight. XMB displays static PNGs.
+
 ![The five media types with fictional games and locally composed previews](media-preview.png)
 
-These examples use synthetic covers, title screens and game frames. They illustrate the output of [Retro Library's renderer](https://github.com/vakalistratov86/retro-library/blob/d49d9300d36703bf6373e62d0fcc943506c1a0a2/themes.py). The ZIP contains empty templates. The NAS fills them from your own library for the games you select.
+These examples use synthetic covers, title screens and game frames. They illustrate the output of [Retro Library's renderer](https://github.com/vakalistratov86/retro-library/blob/v1.8.1/themes.py). The original 2.2.0 ZIP contains empty templates. The NAS fills them from your own library for the games you select. After upgrading the app, sync your selected games or choose **Check files** to refresh the previews.
 
 | System | Physical reference | Cover placement |
 | --- | --- | --- |
