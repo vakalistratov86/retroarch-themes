@@ -1,16 +1,13 @@
 const { loadImage } = require("@napi-rs/canvas");
 const fs = require("node:fs");
 const path = require("node:path");
-const { icon, content } = require("./icons.cjs");
+const { icon } = require("./relief.cjs");
+const { content } = require("./icons.cjs");
 const { nes, snes } = require("./nintendo.cjs");
 const { megaDrive, floppy } = require("./media.cjs");
 const { playStation } = require("./jewel-case.cjs");
 
 const id = "after-credits";
-const menuIcons = [
-  "retroarch", "settings", "favorites", "history", "Libretro - Pad",
-  "folder", "core", "menu_info", "menu_override", "menu_power",
-];
 
 // Match the order of the five cartridge slots in build.cjs.
 const media = [
@@ -49,4 +46,4 @@ async function wallpaper(g, name) {
   g.restore();
 }
 
-module.exports = { id, icon, content, shell, menuIcons, wallpaper, wallpapers };
+module.exports = { id, icon, content, shell, wallpaper, wallpapers };

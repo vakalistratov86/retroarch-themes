@@ -52,6 +52,22 @@ class StandaloneCards(unittest.TestCase):
         self.root = Path(tmp.name)
         self.pack, self.cards, _ = self.packs['after-credits']
 
+    def test_menu_textures_and_clock(self):
+        names = set(json.loads((ROOT / "icons.json").read_bytes()))
+        self.assertEqual(len(names), 120)
+        with ZipFile(self.pack) as theme:
+            for name in sorted(names):
+                with self.subTest(name=name), theme.open(f'png/{name}.png') as member:
+                    with Image.open(member) as icon:
+                        self.assertEqual(icon.size, (192, 192))
+                        bounds = icon.getchannel('A').point(lambda alpha: 255 if alpha > 38 else 0).getbbox()
+                        if name == 'clock':
+                            self.assertIsNone(icon.getchannel('A').getbbox())
+                        elif name != 'dialog-slice':
+                            self.assertIsNotNone(bounds)
+                            self.assertGreater(min(bounds), 0)
+                            self.assertLess(max(bounds), icon.width)
+
     def test_all_packs_and_reference_images(self):
         before = snapshot(FIXTURES)
         expected = {p.relative_to(EXPECTED) for p in EXPECTED.rglob('*.png')}
@@ -135,7 +151,10 @@ class StandaloneCards(unittest.TestCase):
     def test_unpacked_kit_works_outside_checkout_without_explicit_zip_paths(self):
         kit = self.root / 'kit'
         kit.mkdir()
-        bundle, = (OUT / 'standalone').glob('after-credits-standalone-*.zip')
+        # Older kits can coexist in out/ after a release build.
+        row = next(item for item in json.loads((OUT / 'catalog.json').read_bytes())['themes']
+                   if item['id'] == 'after-credits')
+        bundle = OUT / 'standalone' / f"after-credits-standalone-{row['release']}.zip"
         with ZipFile(bundle) as archive:
             for name in ('generate.py', 'card_engine.py'):
                 self.assertEqual(archive.read(name), (ROOT / name).read_bytes())

@@ -2,13 +2,21 @@
 
 A traveller in a red cloak follows the remains of an arcade through a forgotten valley. The main menu looks out toward the cabinet. Switch playlists to visit the ruins of each system.
 
-**[Download After Credits 2.3.0](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/after-credits-standalone-2.3.0.zip)** · [Manual setup](../INSTALL.md)
+**[Download After Credits 2.4.0](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/after-credits-standalone-2.4.0.zip)** · [Manual setup](../INSTALL.md)
 
-**Build from source.** Follow the [build instructions](../README.md#catalog-and-builds) in this repository. Extract `out/standalone/after-credits-standalone-2.3.0.zip` on your computer. The local kit includes the six playlist backgrounds and the generator for all five media types. [INSTALL.md](../INSTALL.md) covers manual installation and rollback.
+**Build from source.** Follow the [build instructions](../README.md#catalog-and-builds) in this repository. Extract `out/standalone/after-credits-standalone-2.4.0.zip` on your computer. The local kit includes the six playlist backgrounds and the generator for all five media types. [INSTALL.md](../INSTALL.md) covers manual installation and rollback.
 
-![PlayStation playlist mockup with a jewel case, title screen and gameplay](playlist-preview.png)
+## XMB menu in 2.4.0
 
-The images on this page are historical mockups with fictional games. RetroArch controls the final positions and scaling. For reproducible examples, use the [five test games](../tests/README.md).
+The main menu and settings share the arcade scene in `menu.png`. The time uses the local 24-hour clock. The transparent `clock.png` keeps the digits clear. Follow [the setup guide](SETUP.md) to enable **DD.MM.YYYY HH:MM** and select the correct backdrop.
+
+![Main menu with the RetroArch mark and a processor for Load Core](main-preview.png)
+
+![Settings with a worn brass gear and a glass CRT display](settings-preview.png)
+
+![Close-ups of the weathered XMB icons and the date format](icons-preview.png)
+
+The build renders these XMB previews from the exported PNGs and the included font. Your device controls menu spacing, scaling and language. The playlist examples use [fictional test games](../tests/README.md).
 
 ## Generate cards locally
 
@@ -25,9 +33,11 @@ Keep `theme.zip` and `cards.zip` together beside the script. The generator creat
 
 In [Retro Library 1.9.0 or later](https://github.com/vakalistratov86/retro-library/blob/main/docs/profiles.md#xmb-themes), open **Configurations → Theme catalog**, refresh the catalog, choose **After Credits** and confirm the transfer. For an existing installation choose **Check files**. Retro Library verifies the archives, transfers the backgrounds and enables dynamic wallpapers. Restart RetroArch once after verification. XMB changes scenes as you move between playlists.
 
-The [published 2.2.0 resource pack](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.2.0/after-credits-2.2.0.zip) contains two 1920 × 1080 backgrounds, 120 menu icons, 107 transparent playlist logos, five content icons, five empty shells, the label coordinates, the font and credits. It predates the standalone generator.
+The [published 2.4.0 resource pack](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/after-credits-2.4.0.zip) contains two 1920 × 1080 backgrounds, 120 menu icons, 107 transparent playlist logos, five content icons, five empty shells, the label coordinates, the font and credits. Use the standalone kit above to generate cards. The platform logos, cartridge and disc artwork and six playlist backgrounds are unchanged.
 
 ## Game artwork
+
+![PlayStation playlist with the Lake Line jewel case and two sample frames](playlist-preview.png)
 
 ![NES playlist mockup with a gently turned cartridge](nes-preview.png)
 
@@ -57,11 +67,11 @@ The original drawings use [NES cartridge measurements](https://www.nesdev.org/wi
 
 ![Six illustrated ruins for native XMB playlists](wallpapers-preview.png)
 
-The kit contains six scenes. The five systems above each have a dedicated background. The bonus scene appears if you already have a `Nintendo - Game Boy.lpl` playlist. Game Boy has a wallpaper and playlist logo only. The original archway scene is the shared fallback for supported systems without a dedicated image.
+The kit contains six scenes. The five systems above each have a dedicated background. The bonus scene appears if you already have a `Nintendo - Game Boy.lpl` playlist. Game Boy has a wallpaper and playlist logo only. For a playlist without a dedicated scene, copy the archway image from `playlist.png` under that playlist’s name. Keep the arcade as the default background.
 
 ### Standalone XMB setup
 
-Use `wallpapers.zip` from the kit or [download the six published wallpapers](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.2.0/after-credits-wallpapers-2.2.0.zip).
+Use `wallpapers.zip` from the kit or [download the six published wallpapers](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/after-credits-wallpapers-2.4.0.zip).
 
 1. Extract the PNGs into a separate directory outside Retro Library's managed files. Keep the originals if you already have custom backgrounds.
 2. Select that directory under **Settings → Directory → Dynamic Backgrounds**.
@@ -74,7 +84,7 @@ After the first build, edit [media.json](media.json) in the source checkout. Set
 
 ```sh
 python package.py
-python -m zipfile -e out/standalone/after-credits-standalone-2.3.0.zip out/kit-35
+python -m zipfile -e out/standalone/after-credits-standalone-2.4.0.zip out/kit-35
 python out/kit-35/generate.py --playlists tests/fixtures/playlists --art tests/fixtures/thumbnails --output out/demo-35
 ```
 
@@ -84,6 +94,6 @@ The angle ranges from 0° for a flat shell to 60°. Each model also has a pitch,
 
 ## Artwork and build
 
-The painted backgrounds are original illustrations generated with OpenAI image generation for this theme. The build scales the source art to 1080p, shades the text and logo areas, and renders the icons and shells procedurally. The demonstration cards use original test artwork. No ROMs, BIOS files or personal library assets are included. [Platform credits](../ATTRIBUTION.txt) and [font license](../fonts/after-credits/OFL.txt) apply.
+The painted backgrounds are original illustrations generated with OpenAI image generation for this theme. The build scales the source art to 1080p, shades the text and logo areas, and renders the icons and shells procedurally. The demonstration cards use original test artwork. No ROMs, BIOS files or personal library assets are included. [Menu artwork credits](ATTRIBUTION.txt), [platform credits](../ATTRIBUTION.txt) and [font license](../fonts/after-credits/OFL.txt) apply.
 
 The [local catalog](../README.md#maintaining-the-catalog) links the base, wallpaper and card archives by SHA-256, preserving the original 243 paths in the main ZIP.

@@ -645,10 +645,6 @@ const glyph = [
   ["M-8 -18A20 20 0 1 0 8 -18", "M0 -22V-2", ""],
 ];
 function sym(i, n, focus) {
-  if (rows[i][0] === expedition.id) {
-    expedition.icon(g, expedition.menuIcons[n]);
-    return;
-  }
   const [p, d, e] = glyph[n],
     active = rows[i][5],
     c = rows[i][6];
@@ -808,11 +804,6 @@ function menu(i) {
     g.fillStyle = color;
     g.textAlign = align;
     g.textBaseline = "middle";
-    if (rows[i][0] === expedition.id) {
-      g.shadowColor = "#0b081dea";
-      g.shadowBlur = 5;
-      g.shadowOffsetY = 2;
-    }
     if (i === 0) {
       g.shadowColor = "#080c22";
       g.shadowOffsetY = 3;
@@ -1299,10 +1290,12 @@ async function generate(i) {
       save("playlist", cv);
     } else {
       save("menu", cv);
-      menu(i);
-      let small = surface(960, 540);
-      g.drawImage(cv, 0, 0, 960, 540);
-      save("preview", small);
+      if (!isExpedition) {
+        menu(i);
+        let small = surface(960, 540);
+        g.drawImage(cv, 0, 0, 960, 540);
+        save("preview", small);
+      }
     }
   }
   let inserts = {};
@@ -1333,7 +1326,9 @@ async function generate(i) {
   });
   fs.writeFileSync(dir + "labels.json", JSON.stringify(inserts, null, 2) + "\n");
   for (let id of require("./icons.json")) {
-    const c = surface(72, 72, 3);
+    // Keep the textured set within the 16 MiB XMB pack limit. 192 px
+    // supplies 1.5x the active 1080p tile and 3x the passive tile.
+    const c = surface(72, 72, isExpedition ? 192 / 72 : 3);
     g.translate(36, 36);
     if (isExpedition) expedition.icon(g, id);
     else if (id === "default" || id === "default-content") miniDefault();
@@ -1343,6 +1338,7 @@ async function generate(i) {
     }
     save("png/" + id, c);
   }
+  if (isExpedition) await require("./after-credits/preview.cjs")(dir);
   fs.writeFileSync(
     dir + "meta.json",
     JSON.stringify({ id, name, style: styles[i], color: rows[i][6].slice(1), font }),

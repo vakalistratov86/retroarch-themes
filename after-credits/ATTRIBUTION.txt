@@ -1,0 +1,9 @@
+After Credits 2.4 · XMB menu
+
+The RetroArch mark and gear outlines in silhouettes.json are adapted from
+menu_quickmenu.svg and subsetting.svg in XMB Monochrome, by Libretro and
+the retroarch-assets contributors. The theme scales and rotates the paths
+and adds relief, colour, lighting, surface wear and vegetation.
+https://github.com/libretro/retroarch-assets/tree/dd61d066d981ee34a7dc9ca56d98b78dcaa30855/src/xmb/monochrome
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/

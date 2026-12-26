@@ -2,7 +2,7 @@
 
 Six XMB themes with custom menu icons, fonts with Latin and Cyrillic support, and color wordmarks on transparent backgrounds. Each theme ZIP contains **107 transparent playlist logos**, 120 menu icons, five content icons and two 1080p wallpapers.
 
-**[Download the 2.3.0 standalone kits](https://github.com/vakalistratov86/retroarch-themes/releases/tag/v2.3.0)** · [After Credits ZIP](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/after-credits-standalone-2.3.0.zip) · [Offline catalog for NAS](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/theme-store.zip)
+**[Download the 2.4.0 standalone kits](https://github.com/vakalistratov86/retroarch-themes/releases/tag/v2.4.0)** · [After Credits ZIP](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/after-credits-standalone-2.4.0.zip) · [Offline catalog for NAS](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/theme-store.zip)
 
 Choose any of the six kits to generate cards from your own playlists and artwork without a NAS or Retro Library. Extract the kit, install Python 3.12 and run these commands inside the extracted folder. Replace the three paths with your own.
 
@@ -31,14 +31,14 @@ node build.cjs
 python package.py
 ```
 
-Each `out/standalone/<id>-standalone-2.3.0.zip` contains the XMB assets in `theme.zip`, the matching `cards.zip`, a preview, a Python generator with its dependency list, installation instructions and license. After Credits also includes `wallpapers.zip`. The standalone version is **2.3.0**. Its inner resource packs retain the published **2.1.0** and **2.2.0** bytes so existing installations remain compatible.
+Each `out/standalone/<id>-standalone-2.4.0.zip` contains the XMB assets in `theme.zip`, the matching `cards.zip`, a preview, a Python generator with its dependency list, installation instructions and license. After Credits also includes `wallpapers.zip`. The standalone version is **2.4.0**. After Credits includes the **2.4.0** menu, six original backgrounds and [clock settings](after-credits/SETUP.md). The other five kits retain their original **2.1.0** resource packs.
 
 ### Try the five demo games
 
 From the repository root, extract one kit into a fresh directory. This example generates fifteen PNGs from the [included fictional games](tests/README.md).
 
 ```sh
-python -m zipfile -e out/standalone/after-credits-standalone-2.3.0.zip out/demo-kit
+python -m zipfile -e out/standalone/after-credits-standalone-2.4.0.zip out/demo-kit
 python out/demo-kit/generate.py --playlists tests/fixtures/playlists --art tests/fixtures/thumbnails --output out/demo
 ```
 
@@ -63,45 +63,47 @@ The tests cover all six themes, compare the fifteen After Credits images with [r
 
 ## Gallery
 
-Select any preview to download its complete 2.3.0 kit. Verify downloads against [SHA256SUMS.txt](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/SHA256SUMS.txt). RetroArch controls the final layout, text size, language and selection effects.
+Select any preview to download its complete 2.4.0 kit. Verify downloads against [SHA256SUMS.txt](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/SHA256SUMS.txt). RetroArch controls the final layout, text size, language and selection effects.
 
 ### After Credits · Alegreya Sans Bold
 
-A traveller in a red cloak discovers an abandoned arcade at sunset. Each playlist takes the traveller to a different ruin, from an autumn forest to a frozen lake.
+The arcade at sunset is the background for the main menu and settings. Select a console to reveal its own landscape. The new icons use worn enamel, metal, glass and tufts of grass. The clock shows the local date and time as **26.12.2026 17:39**. See [the XMB setup guide](after-credits/SETUP.md).
 
-[![After Credits main menu with five playlist logos](catalog/after-credits/preview-ee28f9bf40cb50139d1c30c19d9a27c93fa61302df67f1c09869d02c06838ad8.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/after-credits-standalone-2.3.0.zip)
+[![After Credits 2.4 main menu on the arcade background](catalog/after-credits/preview-10c19fb6b092a7bc2c1de88337a36a624108f49e11aaa2478c9dcc46e68f42a2.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/after-credits-standalone-2.4.0.zip)
 
-[See the five aged media templates and six automatic playlist backgrounds](after-credits/README.md)
+[![After Credits settings with the brass gear and CRT monitor](after-credits/settings-preview.png)](after-credits/README.md)
+
+[Menu icons in detail](after-credits/icons-preview.png) · [1080p main menu](after-credits/main-preview.png) · [Five media types and six playlist backgrounds](after-credits/README.md)
 
 ### Night Air · Pixelify Sans
 
 A pixel skyline under a full moon, with bright sprite icons.
 
-[![Night Air main menu with five playlist logos](catalog/night-air/preview-df1a5e0e7302f7692690e949b117c9fbe49c95df71498dc9621d708b77600744.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/night-air-standalone-2.3.0.zip)
+[![Night Air main menu with five playlist logos](catalog/night-air/preview-df1a5e0e7302f7692690e949b117c9fbe49c95df71498dc9621d708b77600744.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/night-air-standalone-2.4.0.zip)
 
 ### Sakura · Prata
 
 Cherry blossoms, warm paper tones and ink silhouettes.
 
-[![Sakura main menu with five playlist logos](catalog/sakura/preview-02baedda8d6d83b48351fc9a56ad6a52f9b97e0ed4b8c163e44169058e7dd894.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/sakura-standalone-2.3.0.zip)
+[![Sakura main menu with five playlist logos](catalog/sakura/preview-02baedda8d6d83b48351fc9a56ad6a52f9b97e0ed4b8c163e44169058e7dd894.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/sakura-standalone-2.4.0.zip)
 
 ### Neon Sunset · Russo One
 
 A glowing horizon with neon outlines in pink and cyan.
 
-[![Neon Sunset main menu with five playlist logos](catalog/neon-sunset/preview-f8be10ec0281aed2104ca96127eac356892e429773c0aba8c85a98bfa72598c8.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/neon-sunset-standalone-2.3.0.zip)
+[![Neon Sunset main menu with five playlist logos](catalog/neon-sunset/preview-f8be10ec0281aed2104ca96127eac356892e429773c0aba8c85a98bfa72598c8.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/neon-sunset-standalone-2.4.0.zip)
 
 ### Silent Peaks · Nunito
 
 A mountain lake framed by trees, with enamel-style icons.
 
-[![Silent Peaks main menu with five playlist logos](catalog/silent-peaks/preview-a201d6ef94e96386f6b138fa038e91095cff001a852f533272e87c7d836cdbdc.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/silent-peaks-standalone-2.3.0.zip)
+[![Silent Peaks main menu with five playlist logos](catalog/silent-peaks/preview-a201d6ef94e96386f6b138fa038e91095cff001a852f533272e87c7d836cdbdc.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/silent-peaks-standalone-2.4.0.zip)
 
 ### Moon Base · IBM Plex Mono
 
 A lunar station with fine instrument markings and orange highlights.
 
-[![Moon Base main menu with five playlist logos](catalog/moon-base/preview-900019f1651811b6138fad4e78c14022225ae1fe0cb5fbcb9cfd1661bba8e184.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/moon-base-standalone-2.3.0.zip)
+[![Moon Base main menu with five playlist logos](catalog/moon-base/preview-900019f1651811b6138fad4e78c14022225ae1fe0cb5fbcb9cfd1661bba8e184.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/moon-base-standalone-2.4.0.zip)
 
 ## Game artwork
 
@@ -115,9 +117,9 @@ The generator fits the cover to the label. If the cover is missing it tries the 
 2. Open **Configurations → Theme catalog** in Retro Library. Choose a theme, review its preview and confirm the transfer.
 3. After verification, fully quit and reopen RetroArch to reload cached textures. To switch back, choose **Restore original** in the catalog.
 
-For an existing After Credits installation, refresh the catalog and choose **Check files** once after upgrading Retro Library. XMB switches scenes locally when you change playlists. Versions 1.7.1 and 1.7.2 use the shared playlist background.
+For an existing After Credits installation, refresh the catalog and choose **Check files**. Confirm that the menu background points to the arcade scene in `menu.png`. Set the date format in [Appearance](after-credits/SETUP.md). XMB switches scenes locally when you change playlists. Versions 1.7.1 and 1.7.2 use the shared playlist background.
 
-Clients with support for the `cards` catalog field can use their own copy of the generic [card reader](card_engine.py). No theme scripts run in the service. For offline use, extract [theme-store.zip](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/theme-store.zip) into a staging directory. Move the complete `theme-store/` directory under the service state directory and refresh the catalog. Keep a backup of any previous store. The archive contains only the catalog, previews and verified data packs.
+Clients with support for the `cards` catalog field can use their own copy of the generic [card reader](card_engine.py). No theme scripts run in the service. For offline use, extract [theme-store.zip](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.4.0/theme-store.zip) into a staging directory. Move the complete `theme-store/` directory under the service state directory and refresh the catalog. Keep a backup of any previous store. The archive contains only the catalog, previews and verified data packs.
 
 Retro Library matches logos to RetroArch playlist names. For example, the PlayStation playlist uses `Sony - PlayStation.png`. Four systems have custom lettering or a composite mark. See [the full list](ATTRIBUTION.txt) for sources and adjustments.
 

@@ -13,13 +13,14 @@ parser.add_argument('--stage-catalog', action='store_true',
                     help='also copy the catalog and its public resources into the working tree')
 args = parser.parse_args()
 
+KIT_VERSION = '2.4.0'
 RELEASES = {
     'night-air': '2.1.0',
     'sakura': '2.1.0',
     'neon-sunset': '2.1.0',
     'silent-peaks': '2.1.0',
     'moon-base': '2.1.0',
-    'after-credits': '2.2.0',
+    'after-credits': KIT_VERSION,
 }
 
 
@@ -66,6 +67,11 @@ for key, version in RELEASES.items():
             filename = f'{folder}/{name}.png'
             entries[filename] = root / filename
     entries['ATTRIBUTION.txt'] = Path('ATTRIBUTION.txt')
+    if key == 'after-credits':
+        credits = root / 'ATTRIBUTION.txt'
+        credits.write_bytes(entries['ATTRIBUTION.txt'].read_bytes().rstrip() + b'\n\n' +
+                            Path('after-credits/ATTRIBUTION.txt').read_bytes())
+        entries['ATTRIBUTION.txt'] = credits
     assert len(entries) == 243
     assert sum(p.stat().st_size for p in entries.values()) <= 32 * 1024**2, key
     write_archive(archive, entries)
@@ -93,7 +99,8 @@ for key, version in RELEASES.items():
         assert companion.stat().st_size <= 16 * 1024**2, key
         wallpapers[catalog[-1]['pack']] = hashlib.sha256(companion.read_bytes()).hexdigest()
         kit['wallpapers.zip'] = companion
-    write_archive(standalone / f'{key}-standalone-2.3.0.zip', kit)
+        kit['AFTER-CREDITS.md'] = Path('after-credits/SETUP.md')
+    write_archive(standalone / f'{key}-standalone-{KIT_VERSION}.zip', kit)
     print(key, card_hash)
 
 manifest = dict(schema=2, themes=catalog, wallpapers=wallpapers, cards=cards)
@@ -127,3 +134,6 @@ if args.stage_catalog:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes((output / path).read_bytes())
     Path('catalog.json').write_bytes(raw)
+    for view in ('main', 'settings', 'icons', 'nes', 'playlist'):
+        filename = Path('after-credits', f'{view}-preview.png')
+        filename.write_bytes((output / filename).read_bytes())
