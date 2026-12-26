@@ -2,7 +2,9 @@
 
 A traveller in a red cloak follows the remains of an arcade through a forgotten valley. The main menu looks out toward the cabinet. Switch playlists to visit the ruins of each system.
 
-**Build and install without a server.** Follow the [build instructions](../README.md#catalog-and-builds) in this repository. Extract `out/standalone/after-credits-standalone-2.3.0.zip` on your computer. The local kit includes the six playlist backgrounds and the generator for all five media types. [INSTALL.md](../INSTALL.md) covers manual installation and rollback.
+**[Download After Credits 2.3.0](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.3.0/after-credits-standalone-2.3.0.zip)** · [Manual setup](../INSTALL.md)
+
+**Build from source.** Follow the [build instructions](../README.md#catalog-and-builds) in this repository. Extract `out/standalone/after-credits-standalone-2.3.0.zip` on your computer. The local kit includes the six playlist backgrounds and the generator for all five media types. [INSTALL.md](../INSTALL.md) covers manual installation and rollback.
 
 ![PlayStation playlist mockup with a jewel case, title screen and gameplay](playlist-preview.png)
 
@@ -21,7 +23,7 @@ Keep `theme.zip` and `cards.zip` together beside the script. The generator creat
 
 ## Optional installation from Retro Library
 
-In [Retro Library 1.8.0 or later](https://github.com/vakalistratov86/retro-library/blob/main/docs/profiles.md#xmb-themes), open **Configurations → Theme catalog**, refresh the catalog, choose **After Credits** and confirm the transfer. For an existing installation choose **Check files**. Retro Library verifies the archives, transfers the backgrounds and enables dynamic wallpapers. Restart RetroArch once after verification. XMB changes scenes as you move between playlists.
+In [Retro Library 1.9.0 or later](https://github.com/vakalistratov86/retro-library/blob/main/docs/profiles.md#xmb-themes), open **Configurations → Theme catalog**, refresh the catalog, choose **After Credits** and confirm the transfer. For an existing installation choose **Check files**. Retro Library verifies the archives, transfers the backgrounds and enables dynamic wallpapers. Restart RetroArch once after verification. XMB changes scenes as you move between playlists.
 
 The [published 2.2.0 resource pack](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.2.0/after-credits-2.2.0.zip) contains two 1920 × 1080 backgrounds, 120 menu icons, 107 transparent playlist logos, five content icons, five empty shells, the label coordinates, the font and credits. It predates the standalone generator.
 
