@@ -1,0 +1,13 @@
+{
+  "version": "1.5",
+  "items": [
+    {
+      "path": "examples/Pine Relay.nes",
+      "label": "Pine Relay",
+      "db_name": "Nintendo - Nintendo Entertainment System.lpl",
+      "core_path": "DETECT",
+      "core_name": "DETECT",
+      "crc32": "00000000|cut"
+    }
+  ]
+}

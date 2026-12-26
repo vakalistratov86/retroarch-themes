@@ -2,11 +2,59 @@
 
 Six XMB themes with custom menu icons, fonts with Latin and Cyrillic support, and color wordmarks on transparent backgrounds. Each theme ZIP contains **107 transparent playlist logos**, 120 menu icons, five content icons and two 1080p wallpapers.
 
-[Download the packs](https://github.com/vakalistratov86/retroarch-themes/releases) · [Platform credits](ATTRIBUTION.txt) · [Retro Library](https://github.com/vakalistratov86/retro-library)
+**All six themes work independently of Retro Library.** Build a standalone kit on your computer, generate thumbnails from local playlists and transfer the finished files to XMB. Once the dependencies are installed, you can disconnect from the network for the entire build.
+
+[Gallery](#gallery) · [Build a standalone kit](#catalog-and-builds) · [Установка на русском](INSTALL.md) · [Published resource packs](https://github.com/vakalistratov86/retroarch-themes/releases) · [Platform credits](ATTRIBUTION.txt)
+
+## Catalog and builds
+
+Start with this repository, Node.js and Python 3.12. Install the dependencies from the repository root.
+
+```sh
+npm install --no-save @napi-rs/canvas@1.2.1
+python -m pip install -r requirements.txt
+```
+
+Build the artwork, then package the six themes locally.
+
+```sh
+node build.cjs
+python package.py
+```
+
+Each `out/standalone/<id>-standalone-2.3.0.zip` contains the XMB assets in `theme.zip`, the matching `cards.zip`, a preview, a Python generator with its dependency list, installation instructions and license. After Credits also includes `wallpapers.zip`. Version **2.3.0** identifies the locally built kits. The gallery links still point to the published **2.1.0** and **2.2.0** resource packs.
+
+### Try the five demo games
+
+From the repository root, extract one kit into a fresh directory. This example generates fifteen PNGs from the [included fictional games](tests/README.md).
+
+```sh
+python -m zipfile -e out/standalone/after-credits-standalone-2.3.0.zip out/demo-kit
+python out/demo-kit/generate.py --playlists tests/fixtures/playlists --art tests/fixtures/thumbnails --output out/demo
+```
+
+Look in `out/demo/thumbnails/<system>/` for `Named_Boxarts`, `Named_Snaps` and `Named_Titles`. Use a fresh output directory for each run. Omit `--art` to print the game names on the labels. The generator never needs ROMs, a NAS or a second checkout.
+
+### Manual installation
+
+An extracted kit works on its own with Python 3.12 and Pillow. On a different computer, run `python -m pip install -r requirements.txt` from the extracted kit first. Use your own playlist directory or a single JSON `.lpl` file for `--playlists` and your original thumbnail directory for `--art`. Keep the output separate from both inputs.
+
+Back up existing XMB settings, playlists and Custom icons. Transfer the generated thumbnails and theme assets following [INSTALL.md](INSTALL.md), including the dynamic background directory and the two playlist thumbnail settings. Only the finished images and XMB resources go on the device.
+
+### Check a build
+
+Run both test suites after packaging with the default artwork and camera settings.
+
+```sh
+python -m unittest -v
+python -m unittest discover -s after-credits -v
+```
+
+The tests cover all six themes, compare the fifteen After Credits images with [reference PNGs](tests/README.md), exercise missing artwork and check that changing one camera leaves the other systems unchanged. Verify wallpaper changes and thumbnail cycling separately in RetroArch on the target device.
 
 ## Gallery
 
-Select an English preview to download its ZIP. These previews are rendered from the theme assets. RetroArch controls the final layout, text size, language and selection effects.
+Select an English preview to download the published XMB resource pack. For the thumbnail generator, use the [standalone builds](#catalog-and-builds). RetroArch controls the final layout, text size, language and selection effects.
 
 ### After Credits · Alegreya Sans Bold
 
@@ -46,7 +94,13 @@ A lunar station with fine instrument markings and orange highlights.
 
 [![Moon Base main menu with five playlist logos](catalog/moon-base/preview-900019f1651811b6138fad4e78c14022225ae1fe0cb5fbcb9cfd1661bba8e184.png)](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.1.0/moon-base-2.1.0.zip)
 
-## Install with Retro Library
+## Game artwork
+
+NES, SNES and Mega Drive each have a distinct cartridge shape. PlayStation uses a CD jewel case in After Credits and a stylized shell with disc details in the other themes. DOS uses a floppy disk. The 107 logos cover more systems than these five custom shells.
+
+The generator fits the cover to the label. If the cover is missing it tries the title screen, gameplay image and finally the game name. With screenshots available, use **Start** to open the full-screen preview, then **Search** (usually RetroPad **X**) to cycle through the overview, gameplay and title views. If there are no title or gameplay frames, the same labelled shell appears in all three views.
+
+## Optional installation with Retro Library
 
 1. Use [Retro Library 1.8.0 or later](https://github.com/vakalistratov86/retro-library) for automatic playlist backgrounds. Open RetroArch on Apple TV and keep its file server available.
 2. Open **Configurations → Theme catalog** in Retro Library. Choose a theme, review its preview and confirm the transfer.
@@ -54,31 +108,25 @@ A lunar station with fine instrument markings and orange highlights.
 
 For an existing After Credits installation, refresh the catalog and choose **Check files** once after upgrading Retro Library. XMB switches scenes locally when you change playlists. Versions 1.7.1 and 1.7.2 use the shared playlist background.
 
+Clients with support for the `cards` catalog field can use their own copy of the generic [card reader](card_engine.py). No theme scripts run in the service. For a client supporting a local store, extract `out/theme-store.zip` into a staging directory. Move the complete `theme-store/` directory under the service state directory and refresh the catalog. Keep a backup of any previous store. The archive contains only the catalog, previews and verified data packs.
+
 Retro Library matches logos to RetroArch playlist names. For example, the PlayStation playlist uses `Sony - PlayStation.png`. Four systems have custom lettering or a composite mark. See [the full list](ATTRIBUTION.txt) for sources and adjustments.
 
-### Game artwork
+## Maintaining the catalog
 
-Retro Library builds three thumbnail views locally from your covers, title screens and gameplay images. NES, SNES and Mega Drive each have a distinct cartridge shape. PlayStation uses a CD jewel case in After Credits and a stylized shell with disc details in the other themes. DOS uses a floppy disk. Use **Start** to open the full-screen preview, then **Search** (RetroPad X) to cycle through the available views.
+The default build writes to `out/`. The schema 2 manifest in `out/catalog.json` keeps the stable theme rows and links each base ZIP's SHA-256 to its optional `wallpapers` and `cards` digests. Older clients can ignore these maps. The 243 files in each base pack include five transparent 976 × 896 shells and a single source of label rectangles, `labels.json`, with pixel coordinates `[x, y, width, height]`.
 
-Logo coverage is independent of upload and emulator support. The five systems above have dedicated shell templates. The ZIP files contain no games, BIOS files, game screenshots or personal artwork.
+| Asset | Local build path |
+| --- | --- |
+| Base pack | `out/<id>-<release>.zip` |
+| Playlist backgrounds | `out/<id>-wallpapers-<release>.zip` |
+| Menu preview | `out/catalog/<id>/preview-<sha256>.png` |
+| Card data | `out/catalog/cards/<sha256>.zip` |
 
-## Manual installation
+[cards.json](cards.json) defines the colours, frame positions and fitting rules. [compile_cards.py](compile_cards.py) combines them with any theme-specific geometry. Each card archive holds only JSON and PNG data. Its own schema 1 manifest pins the exact base ZIP by SHA-256. The reader rejects mismatched pairs. See [After Credits](after-credits/README.md#change-a-camera) for a per-system angle change.
 
-Back up your existing Custom icons and menu configuration. Copy the contents of the pack's `png/` into `assets/xmb/custom/png/`. Set the menu driver to XMB, choose Custom icons, select the supplied font and menu wallpaper, and disable the menu shader. For dynamic wallpapers copy `playlist.png` under each playlist's name in the configured wallpaper directory. Retro Library handles local cartridge composition and transfer automatically. Only the selected games receive generated thumbnails.
+For maintainers, `python package.py --stage-catalog` also copies the manifest, previews and card data into the working tree. This checks that rows and wallpaper digests for existing release versions still match [catalog.json](catalog.json). It does not publish or commit files. Give changed base or wallpaper assets a new release version in [package.py](package.py). Make those archives available at `releases/download/v<release>/` before publishing a catalog that references them. Retain the previous releases and card archives for pinned installations.
 
-## Catalog and builds
+## Credits
 
-[Catalog schema 2](catalog.json) lists stable ids, titles, styles, text colors, font names, release numbers and SHA-256 digests. The NAS reads the main branch on startup, at 15-minute intervals and on demand. Publish the release assets before making new catalog entries visible. Previews use `catalog/<id>/preview-<sha256>.png`. Archives use `releases/download/v<release>/<id>-<release>.zip`. Keep previous releases available for pinned installations.
-
-Run from this directory with Node.js, Python 3 and the supplied fonts.
-
-```sh
-npm install --no-save @napi-rs/canvas@1.2.1
-python -m pip install fonttools Pillow
-node build.cjs
-python package.py
-```
-
-The release map in `package.py` keeps unchanged themes on their existing versions. The optional top-level `wallpapers` map in schema 2 links a theme ZIP's SHA-256 to the SHA-256 of `<id>-wallpapers-<release>.zip` in the same release. Older clients ignore the map. Publish both archives before updating the catalog. Each companion contains static 16:9 PNGs named after RetroArch playlists at the ZIP root. Retro Library uses `playlist.png` for supported systems without a dedicated image.
-
-Generated files go to `out/`. Check the generated manifest before publishing. The five 976 × 896 transparent PNG shells use pixel coordinates [x, y, width, height] in `labels.json` for their labels. The generator needs no ROMs or personal artwork. Font binaries under `fonts/` come from [Google Fonts](https://github.com/google/fonts) and include their respective OFL notices. Pixelify Sans and Nunito use static instances at weights 600 and 800. Night Air maps Cyrillic O (U+041E) and Pe (U+041F) to the font's O and Pi outlines. The packer checks all 66 Russian letters at three sizes with no system fallback. The build tools and original artwork use the [MIT license](LICENSE). Third-party logos and fonts retain their respective rights. See [credits](ATTRIBUTION.txt).
+Font binaries under `fonts/` come from [Google Fonts](https://github.com/google/fonts) and include their respective OFL notices. Pixelify Sans and Nunito use static instances at weights 600 and 800. Night Air maps Cyrillic O (U+041E) and Pe (U+041F) to the font's O and Pi outlines. The packer checks all 66 Russian letters at three sizes with no system fallback. The build tools and original artwork use the [MIT license](LICENSE). Third-party logos and fonts retain their respective rights. See [credits](ATTRIBUTION.txt).

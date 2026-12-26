@@ -1,5 +1,6 @@
 node_modules/
 *.zip
+!catalog/cards/*.zip
 *.cfg
 *.lpl
 *.log

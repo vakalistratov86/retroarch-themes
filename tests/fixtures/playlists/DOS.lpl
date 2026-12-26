@@ -1,0 +1,13 @@
+{
+  "version": "1.5",
+  "items": [
+    {
+      "path": "examples/Nova Rift.dosz",
+      "label": "Nova Rift",
+      "db_name": "DOS.lpl",
+      "core_path": "DETECT",
+      "core_name": "DETECT",
+      "crc32": "00000000|cut"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+-r requirements-cards.txt
+fonttools==4.69.1

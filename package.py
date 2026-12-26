@@ -1,10 +1,17 @@
-"""Package generated assets, never a game library. Run after node build.cjs."""
+"""Build a self-contained catalog in out/. Never modify a released pack in place."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
 import zipfile
 
 from check_fonts import verify
+from compile_cards import compile_recipe
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--stage-catalog', action='store_true',
+                    help='also copy the catalog and its public resources into the working tree')
+args = parser.parse_args()
 
 RELEASES = {
     'night-air': '2.1.0',
@@ -33,11 +40,16 @@ Path('out/platforms.json').write_text(json.dumps([p.stem for p in platforms], in
 
 catalog = []
 wallpapers = {}
+cards = {}
+output = Path('out')
+standalone = output / 'standalone'
+standalone.mkdir(exist_ok=True)
+(output / 'catalog' / 'cards').mkdir(exist_ok=True, parents=True)
 for key, version in RELEASES.items():
     root = Path('out') / key
     font = Path('fonts') / key
     verify((font / 'font.ttf').read_bytes())
-    dest = Path('catalog') / key
+    dest = output / 'catalog' / key
     dest.mkdir(exist_ok=True, parents=True)
     metadata = json.loads((root / 'meta.json').read_text('utf-8'))
     preview = (root / 'preview.png').read_bytes()
@@ -60,6 +72,16 @@ for key, version in RELEASES.items():
     assert archive.stat().st_size <= 16 * 1024**2, key
     (dest / f'preview-{digest}.png').write_bytes(preview)
     catalog.append(dict(metadata, release=version, preview=digest, pack=hashlib.sha256(archive.read_bytes()).hexdigest()))
+    recipe = compile_recipe(key, archive)
+    if len(recipe) > 16 * 1024**2:
+        raise ValueError('Card ZIP exceeds 16 MiB')
+    card_hash = hashlib.sha256(recipe).hexdigest()
+    card_file = output / 'catalog' / 'cards' / f'{card_hash}.zip'
+    card_file.write_bytes(recipe)
+    cards[catalog[-1]['pack']] = card_hash
+    kit = {name: Path(name) for name in ('generate.py', 'card_engine.py', 'INSTALL.md', 'LICENSE')}
+    kit.update({'theme.zip': archive, 'cards.zip': card_file, 'preview.png': root / 'preview.png',
+                'requirements.txt': Path('requirements-cards.txt')})
 
     if key == 'after-credits':
         # Leave the main ZIP and each schema 2 row readable by older clients.
@@ -70,6 +92,38 @@ for key, version in RELEASES.items():
         write_archive(companion, scenes)
         assert companion.stat().st_size <= 16 * 1024**2, key
         wallpapers[catalog[-1]['pack']] = hashlib.sha256(companion.read_bytes()).hexdigest()
+        kit['wallpapers.zip'] = companion
+    write_archive(standalone / f'{key}-standalone-2.3.0.zip', kit)
+    print(key, card_hash)
 
-manifest = json.dumps(dict(schema=2, themes=catalog, wallpapers=wallpapers), ensure_ascii=False, indent=2)
-Path('catalog.json').write_bytes((manifest + '\n').encode('utf-8'))
+manifest = dict(schema=2, themes=catalog, wallpapers=wallpapers, cards=cards)
+raw = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+(output / 'catalog.json').write_bytes(raw)
+# A separate data-only distribution for offline clients. Include only files
+# listed in this build, even if out/ contains private tests or older releases.
+store = {'catalog.json': output / 'catalog.json'}
+for row in catalog:
+    key, version = row['id'], row['release']
+    relative = [f'{key}-{version}.zip', f"catalog/{key}/preview-{row['preview']}.png",
+                f"catalog/cards/{cards[row['pack']]}.zip"]
+    if row['pack'] in wallpapers:
+        relative.append(f'{key}-wallpapers-{version}.zip')
+    for name in relative:
+        store[name] = output / name
+write_archive(output / 'theme-store.zip', {'theme-store/' + name: path for name, path in store.items()})
+
+if args.stage_catalog:
+    # Local experiments or different native rendering libraries must not repoint
+    # a published release to a digest that its GitHub assets do not have.
+    current = json.loads(Path('catalog.json').read_bytes())
+    for row in current['themes']:
+        if RELEASES.get(row['id']) != row['release']:
+            continue
+        if row not in catalog or current.get('wallpapers', {}).get(row['pack']) != wallpapers.get(row['pack']):
+            raise SystemExit('Existing release changed. Use a new version for ' + row['id'])
+    for row in catalog:
+        for path in (Path('catalog', row['id'], f"preview-{row['preview']}.png"),
+                     Path('catalog', 'cards', cards[row['pack']] + '.zip')):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((output / path).read_bytes())
+    Path('catalog.json').write_bytes(raw)

@@ -2,21 +2,34 @@
 
 A traveller in a red cloak follows the remains of an arcade through a forgotten valley. The main menu looks out toward the cabinet. Switch playlists to visit the ruins of each system.
 
+**Build and install without a server.** Follow the [build instructions](../README.md#catalog-and-builds) in this repository. Extract `out/standalone/after-credits-standalone-2.3.0.zip` on your computer. The local kit includes the six playlist backgrounds and the generator for all five media types. [INSTALL.md](../INSTALL.md) covers manual installation and rollback.
+
 ![PlayStation playlist mockup with a jewel case, title screen and gameplay](playlist-preview.png)
 
-This mockup uses the actual theme assets with a fictional game. RetroArch controls the final positions and scaling.
+The images on this page are historical mockups with fictional games. RetroArch controls the final positions and scaling. For reproducible examples, use the [five test games](../tests/README.md).
 
-## Install from Retro Library
+## Generate cards locally
 
-In [Retro Library 1.8.0 or later](https://github.com/vakalistratov86/retro-library/blob/main/docs/profiles.md#xmb-themes), open **Configurations → Theme catalog**, refresh the catalog, choose **After Credits** and confirm the transfer. For an existing installation choose **Check files**. Retro Library downloads and verifies both archives, transfers the backgrounds and enables dynamic wallpapers. Restart RetroArch once after verification. XMB changes scenes as you move between playlists.
+From the extracted kit, install the Python 3.12 dependencies and run the generator. Replace the example paths with your own.
 
-The [standard pack](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.2.0/after-credits-2.2.0.zip) contains two 1920 × 1080 backgrounds, 120 menu icons, 107 transparent playlist logos, five content icons, five empty shells, the label coordinates, the font and credits. Both the selection effect and the positions of text and icons depend on XMB.
+```sh
+python -m pip install -r requirements.txt
+python generate.py --playlists "/path/to/playlists" --art "/path/to/thumbnails" --output "/path/to/new-build"
+```
+
+Keep `theme.zip` and `cards.zip` together beside the script. The generator creates `new-build/thumbnails/` and leaves your original playlists and images untouched. Use a fresh output directory for each run. Omit `--art` to try game names alone.
+
+## Optional installation from Retro Library
+
+In [Retro Library 1.8.0 or later](https://github.com/vakalistratov86/retro-library/blob/main/docs/profiles.md#xmb-themes), open **Configurations → Theme catalog**, refresh the catalog, choose **After Credits** and confirm the transfer. For an existing installation choose **Check files**. Retro Library verifies the archives, transfers the backgrounds and enables dynamic wallpapers. Restart RetroArch once after verification. XMB changes scenes as you move between playlists.
+
+The [published 2.2.0 resource pack](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.2.0/after-credits-2.2.0.zip) contains two 1920 × 1080 backgrounds, 120 menu icons, 107 transparent playlist logos, five content icons, five empty shells, the label coordinates, the font and credits. It predates the standalone generator.
 
 ## Game artwork
 
 ![NES playlist mockup with a gently turned cartridge](nes-preview.png)
 
-With [Retro Library 1.8.2](https://github.com/vakalistratov86/retro-library/releases/tag/v1.8.2), all five media types turn 25° toward the game list. The case and fitted artwork share one perspective. On NES, PlayStation and DOS the camera is level. The top and bottom edges converge toward the far left, making the near right edge appear larger. Title screens and gameplay frames stay straight. XMB displays static PNGs.
+All five media types turn 25° toward the game list by default. The case and fitted artwork share one perspective. On NES, PlayStation and DOS the camera is level. The top and bottom edges converge toward the far left, making the near right edge appear larger. Title screens and gameplay frames stay straight. XMB displays static PNGs.
 
 ![PC floppy and PlayStation jewel case at 25 degrees](pc-ps-preview.png)
 
@@ -24,7 +37,7 @@ The renderer scales the visible rim using the thickness and width of a [3.5-inch
 
 ![The five media types with fictional games and locally composed previews](media-preview.png)
 
-These examples use synthetic covers, title screens and game frames. They illustrate the output of [Retro Library's renderer](https://github.com/vakalistratov86/retro-library/blob/v1.8.2/cartridges.py). The original 2.2.0 ZIP contains empty templates. The NAS fills them from your own library for the games you select. After upgrading the app, sync your selected games or choose **Check files** to refresh the previews.
+These synthetic examples originally used the [1.8.2 renderer](https://github.com/vakalistratov86/retro-library/blob/v1.8.2/cartridges.py). The [geometry compiler](geometry.py) now builds the body, shadows, mask and perspective in the theme. The [card reader](../card_engine.py) uses these layers to project the complete labelled face.
 
 | System | Physical reference | Cover placement |
 | --- | --- | --- |
@@ -34,7 +47,7 @@ These examples use synthetic covers, title screens and game frames. They illustr
 | PlayStation | Clear single-CD jewel case with a ribbed black spine | A square insert fills the front. Existing cover branding stays visible. |
 | DOS | 3.5-inch floppy with a brushed metal shutter | Portrait art leaves space for the MS-DOS strip when it fits. |
 
-The renderer tries the cover, title screen, gameplay image and finally the game name, in that order. With screenshots available, **Start** opens the full-screen view and **Search** (usually RetroPad **X**) cycles through the overview, gameplay and title views. With only a cover or name, the shell stays visible. See [Retro Library's XMB guide](https://github.com/vakalistratov86/retro-library/blob/main/docs/profiles.md#xmb-themes).
+The renderer tries the cover, title screen, gameplay image and finally the game name, in that order. With screenshots available, **Start** opens the full-screen view and **Search** (usually RetroPad **X**) cycles through the overview, gameplay and title views. With only a cover or name, the shell stays visible.
 
 The original drawings use [NES cartridge measurements](https://www.nesdev.org/wiki/NES_cartridge_dimensions), [US SNES cartridge photos](https://www.tradergames.fr/fr/super-nintendo/328189-super-mario-world-super-nintendo-snes-ntsc-usa-cartridge-only.html), [Mega Drive dimensions](https://consolemods.org/wiki/Dimensions_for_Game_Cartridges), [jewel case proportions](https://orphiq.com/resources/what-is-the-size-of-a-cd-case) and the [90 mm diskette specification](https://ecma-international.org/publications-and-standards/standards/ecma-147/) as visual references.
 
@@ -42,19 +55,33 @@ The original drawings use [NES cartridge measurements](https://www.nesdev.org/wi
 
 ![Six illustrated ruins for native XMB playlists](wallpapers-preview.png)
 
-Retro Library installs six scenes. The five systems above each have a dedicated background. The bonus scene appears if you already have a `Nintendo - Game Boy.lpl` playlist. Game Boy remains a wallpaper and a playlist logo only. The original archway scene is the shared fallback for supported systems without a dedicated image.
+The kit contains six scenes. The five systems above each have a dedicated background. The bonus scene appears if you already have a `Nintendo - Game Boy.lpl` playlist. Game Boy has a wallpaper and playlist logo only. The original archway scene is the shared fallback for supported systems without a dedicated image.
 
 ### Standalone XMB setup
 
-If you use XMB without Retro Library, [download the six wallpapers](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.2.0/after-credits-wallpapers-2.2.0.zip).
+Use `wallpapers.zip` from the kit or [download the six published wallpapers](https://github.com/vakalistratov86/retroarch-themes/releases/download/v2.2.0/after-credits-wallpapers-2.2.0.zip).
 
 1. Extract the PNGs into a separate directory outside Retro Library's managed files. Keep the originals if you already have custom backgrounds.
 2. Select that directory under **Settings → Directory → Dynamic Backgrounds**.
-3. Under **Settings → User Interface → Appearance**, enable **Dynamic Background** and turn **Shader Pipeline** off. The artwork is on the right, so these scenes work best with thumbnails off.
+3. Under **Settings → User Interface → Appearance**, enable **Dynamic Background** and turn **Shader Pipeline** off. To see cards over the scenery, enable the right thumbnail slot as described in [INSTALL.md](../INSTALL.md).
 4. If a scene does not appear, use the full playlist filename with `.png` in place of `.lpl`. See the [XMB guide](https://docs.libretro.com/guides/xmb/#dynamic-backgrounds).
+
+## Change a camera
+
+After the first build, edit [media.json](media.json) in the source checkout. Set `angle` under `NES` to `35`, leaving the other systems at `25`. Run these commands from the repository root.
+
+```sh
+python package.py
+python -m zipfile -e out/standalone/after-credits-standalone-2.3.0.zip out/kit-35
+python out/kit-35/generate.py --playlists tests/fixtures/playlists --art tests/fixtures/thumbnails --output out/demo-35
+```
+
+Compare `out/demo-35/thumbnails/` with the [reference images](../tests/expected/thumbnails). Only the NES cards should change. No service update is needed. Restore the original camera and rerun `python package.py` before running the reference tests.
+
+The angle ranges from 0° for a flat shell to 60°. Each model also has a pitch, camera distance in body widths, plastic colour and gloss setting. Cartridges use pixel depth. The floppy and CD case use physical dimensions in millimetres. [cards.json](../cards.json) controls the layout and label fitting. Label rectangles come from `labels.json` in the base pack.
 
 ## Artwork and build
 
 The painted backgrounds are original illustrations generated with OpenAI image generation for this theme. The build scales the source art to 1080p, shades the text and logo areas, and renders the icons and shells procedurally. The demonstration cards use original test artwork. No ROMs, BIOS files or personal library assets are included. [Platform credits](../ATTRIBUTION.txt) and [font license](../fonts/after-credits/OFL.txt) apply.
 
-Follow the [build instructions](../README.md#catalog-and-builds) from the repository root. Both archives are written to `out/`. The catalog links the two SHA-256 digests, preserving the original 243 paths in the main ZIP.
+The [local catalog](../README.md#maintaining-the-catalog) links the base, wallpaper and card archives by SHA-256, preserving the original 243 paths in the main ZIP.

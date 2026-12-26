@@ -1,0 +1,49 @@
+{
+  "NES": {
+    "db": "Nintendo - Nintendo Entertainment System",
+    "angle": 25,
+    "pitch": 0,
+    "distance_widths": 2.25,
+    "depth_px": 104,
+    "plastic_rgb": [185, 179, 165],
+    "glossy": false
+  },
+  "SNES": {
+    "db": "Nintendo - Super Nintendo Entertainment System",
+    "angle": 25,
+    "pitch": 10,
+    "distance_widths": 3,
+    "depth_px": 126,
+    "plastic_rgb": [197, 194, 187],
+    "glossy": false
+  },
+  "Mega Drive": {
+    "db": "Sega - Mega Drive - Genesis",
+    "angle": 25,
+    "pitch": 10,
+    "distance_widths": 3,
+    "depth_px": 137,
+    "plastic_rgb": [54, 54, 57],
+    "glossy": true
+  },
+  "PlayStation": {
+    "db": "Sony - PlayStation",
+    "angle": 25,
+    "pitch": 0,
+    "distance_widths": 2.25,
+    "width_mm": 142,
+    "thickness_mm": 10.4,
+    "plastic_rgb": [195, 191, 180],
+    "glossy": false
+  },
+  "DOS": {
+    "db": "DOS",
+    "angle": 25,
+    "pitch": 0,
+    "distance_widths": 2.25,
+    "width_mm": 90,
+    "thickness_mm": 3.3,
+    "plastic_rgb": [68, 70, 72],
+    "glossy": false
+  }
+}

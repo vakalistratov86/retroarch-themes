@@ -1,0 +1,20 @@
+{
+  "layout": {
+    "overview": [500,399,932,834], "title": [273,939,414,294],
+    "game": [727,939,414,294], "single": [500,939,450,294],
+    "small": [500,244,560,482], "side": [138,792,240,178],
+    "cover": [862,792,240,178], "focus": [500,781,728,552]
+  },
+  "fit": {
+    "Nintendo - Nintendo Entertainment System": "stretch-width",
+    "DOS": "extend-top"
+  },
+  "themes": {
+    "night-air":     {"accent":"#ffda60","edge":"#201638","strip":"#d92240","radius":4, "shadows":true},
+    "sakura":        {"accent":"#b42d41","edge":"#fff0d9","strip":"#a9263b","radius":17,"shadows":false},
+    "neon-sunset":   {"accent":"#61faff","edge":"#331037","strip":"#af1771","radius":17,"shadows":true},
+    "silent-peaks":  {"accent":"#ffbd50","edge":"#143e39","strip":"#18715c","radius":17,"shadows":true},
+    "moon-base":     {"accent":"#ff8641","edge":"#152434","strip":"#2b55a1","radius":17,"shadows":true},
+    "after-credits": {"accent":"#ffffff","edge":"#182333","strip":"#d92240","radius":17,"shadows":true}
+  }
+}

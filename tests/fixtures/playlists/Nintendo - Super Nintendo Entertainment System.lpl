@@ -1,0 +1,13 @@
+{
+  "version": "1.5",
+  "items": [
+    {
+      "path": "examples/Sun Ferry.sfc",
+      "label": "Sun Ferry",
+      "db_name": "Nintendo - Super Nintendo Entertainment System.lpl",
+      "core_path": "DETECT",
+      "core_name": "DETECT",
+      "crc32": "00000000|cut"
+    }
+  ]
+}

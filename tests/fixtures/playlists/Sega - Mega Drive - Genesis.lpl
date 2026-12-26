@@ -1,0 +1,13 @@
+{
+  "version": "1.5",
+  "items": [
+    {
+      "path": "examples/Iron Rain.md",
+      "label": "Iron Rain",
+      "db_name": "Sega - Mega Drive - Genesis.lpl",
+      "core_path": "DETECT",
+      "core_name": "DETECT",
+      "crc32": "00000000|cut"
+    }
+  ]
+}
